@@ -4,6 +4,10 @@ A Manifest V3 Chrome extension for tracking time across several projects. It run
 
 The repo also contains the design prototype and the landing page (see the end of this file). The visual direction and design tokens are documented in [DESIGN.md](./DESIGN.md).
 
+## Just want to try it?
+
+A pre-built copy is committed at [`test/wherewent-extension/`](./test/wherewent-extension). In Chrome, open `chrome://extensions`, turn on Developer mode, click **Load unpacked** and pick that folder. It is a developer build with a 15-second idle option for fast testing. Steps are in [test/README.md](./test/README.md).
+
 ## Build
 
 You need Node 20 or newer.
