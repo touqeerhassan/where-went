@@ -1,5 +1,5 @@
-import { c as ProjectDot, g as r, h as r$1, m as useWherewent, n as mount, o as Kbd, p as require_jsx_runtime, r as Button, s as LogoMark, v as require_react, y as __toESM } from "./mount-DzJYCANA.js";
-import { t as a } from "./Play.es-BWXFt5AG.js";
+import { c as ProjectDot, g as r, h as r$1, m as useWherewent, n as mount, o as Kbd, p as require_jsx_runtime, r as Button, s as LogoMark, v as require_react, y as __toESM } from "./mount-CMdTbQJ_.js";
+import { t as a } from "./Play.es-DsDxLXu7.js";
 import { B as formatDuration, F as findProject, H as formatTime, I as findTask, W as recentPairs } from "./storage-D-eC6S2Q.js";
 // src/extension/ReturnPrompt.tsx
 var import_react = /* @__PURE__ */ __toESM(require_react(), 1);
@@ -281,4 +281,4 @@ function PromptWindow() {
 }
 mount(() => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PromptWindow, {}));
 
-//# sourceMappingURL=prompt-BI7mfq6O.js.map
+//# sourceMappingURL=prompt-ZVQDwgZy.js.map

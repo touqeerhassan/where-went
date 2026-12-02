@@ -1,5 +1,5 @@
-import { _ as p, a as IconButton, c as ProjectDot, d as cx, f as projectColorVar, l as Segmented, m as useWherewent, n as mount, p as require_jsx_runtime, r as Button, u as Wordmark, v as require_react, y as __toESM } from "./mount-DzJYCANA.js";
-import { a as useNow, c as e$13, i as idleThresholdOptions, l as a$3, o as e$12, r as MAX_AWAY_OPTIONS_MIN, s as e$11, t as ChoiceCard } from "./Onboarding-CW5dVYjQ.js";
+import { _ as p, a as IconButton, c as ProjectDot, d as cx, f as projectColorVar, l as Segmented, m as useWherewent, n as mount, p as require_jsx_runtime, r as Button, u as Wordmark, v as require_react, y as __toESM } from "./mount-CMdTbQJ_.js";
+import { a as useNow, c as e$13, i as idleThresholdOptions, l as a$3, o as e$12, r as MAX_AWAY_OPTIONS_MIN, s as e$11, t as ChoiceCard } from "./Onboarding-BzSH7iQW.js";
 import { A as DAY, B as formatDuration, F as findProject, G as startOfDay, H as formatTime, I as findTask, J as toDateInput, K as startOfWeek, L as formatClock, M as addDays, N as clippedDuration, P as entriesWithLive, R as formatDay, U as fromDateTimeInputs, X as totalIn, Y as toTimeInput, Z as totalsByProject, f as expiringSoon, j as HOUR, k as PROJECT_COLORS, q as timerElapsed, z as formatDayLong } from "./storage-D-eC6S2Q.js";
 // node_modules/@phosphor-icons/react/dist/defs/Archive.es.js
 var import_react = /* @__PURE__ */ __toESM(require_react(), 1);
@@ -1830,4 +1830,4 @@ mount(() => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Dashboard, {})
 }));
 
-//# sourceMappingURL=dashboard-wbOFv1Ek.js.map
+//# sourceMappingURL=dashboard-DIdgrebF.js.map

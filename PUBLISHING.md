@@ -49,9 +49,11 @@ Upload `wherewent-<version>.zip`. `manifest.json` sits at the root of the zip, a
 
 ### Graphics
 
+Everything below is already made and sized in [`assets/store/`](./assets/store/README.md), with a table of which file goes in which field. Regenerate with `npm run store-assets`.
+
 | Asset | Size | Notes |
 |---|---|---|
-| Store icon | 128 × 128 PNG | Use `public/icons/128.png`. Google's guidance is 96 × 96 artwork with transparent padding. Ours fills most of the canvas, which is acceptable but worth tightening before launch. |
+| Store icon | 128 × 128 PNG | `assets/store/icon/store-icon-128x128.png`: 96 × 96 artwork with 16 px transparent padding, per Google's guidance. The extension's own `public/icons/128.png` uses the same file. |
 | Screenshots | **1280 × 800** (preferred) or 640 × 400, PNG or JPEG, 1 to 5 of them | Square corners, no padding. Suggested set: the popup running, the return prompt, the dashboard overview, the dashboard timeline with away gaps, and Settings. Take them with `npm run build`, real (fake-name) projects, and the browser zoom at 100%. |
 | Small promo tile | 440 × 280 PNG or JPEG | Required for the listing. |
 | Marquee promo tile | 1400 × 560 PNG or JPEG | Optional. Only used if Google features the extension. |

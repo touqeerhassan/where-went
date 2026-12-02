@@ -11847,4 +11847,4 @@ async function mount(render) {
 var dashboardUrl = () => chrome.runtime.getURL("dashboard.html");
 export { p as _, IconButton as a, ProjectDot as c, cx as d, projectColorVar as f, r$1 as g, r as h, Eyebrow as i, Segmented as l, useWherewent as m, mount as n, Kbd as o, require_jsx_runtime as p, Button as r, LogoMark as s, dashboardUrl as t, Wordmark as u, require_react as v, __toESM as y };
 
-//# sourceMappingURL=mount-DzJYCANA.js.map
+//# sourceMappingURL=mount-CMdTbQJ_.js.map

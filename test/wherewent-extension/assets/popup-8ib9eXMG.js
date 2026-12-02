@@ -1,6 +1,6 @@
-import { _ as p, a as IconButton, c as ProjectDot, d as cx, f as projectColorVar, i as Eyebrow, m as useWherewent, n as mount, p as require_jsx_runtime, r as Button, t as dashboardUrl, u as Wordmark, v as require_react, y as __toESM } from "./mount-DzJYCANA.js";
-import { a as useNow, l as a$2, n as Onboarding, o as e$4, s as e$3 } from "./Onboarding-CW5dVYjQ.js";
-import { t as a$3 } from "./Play.es-BWXFt5AG.js";
+import { _ as p, a as IconButton, c as ProjectDot, d as cx, f as projectColorVar, i as Eyebrow, m as useWherewent, n as mount, p as require_jsx_runtime, r as Button, t as dashboardUrl, u as Wordmark, v as require_react, y as __toESM } from "./mount-CMdTbQJ_.js";
+import { a as useNow, l as a$2, n as Onboarding, o as e$4, s as e$3 } from "./Onboarding-BzSH7iQW.js";
+import { t as a$3 } from "./Play.es-DsDxLXu7.js";
 import { A as DAY, B as formatDuration, F as findProject, G as startOfDay, H as formatTime, I as findTask, L as formatClock, P as entriesWithLive, V as formatThreshold, W as recentPairs, X as totalIn, Z as totalsByProject, k as PROJECT_COLORS, q as timerElapsed } from "./storage-D-eC6S2Q.js";
 // node_modules/@phosphor-icons/react/dist/defs/ArrowClockwise.es.js
 var import_react = /* @__PURE__ */ __toESM(require_react(), 1);
@@ -719,4 +719,4 @@ mount(() => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Popup, { onOpenDashboard
 	window.close();
 } }));
 
-//# sourceMappingURL=popup-ao0VExml.js.map
+//# sourceMappingURL=popup-8ib9eXMG.js.map
