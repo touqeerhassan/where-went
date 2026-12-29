@@ -2,7 +2,7 @@
  * How State maps onto chrome.storage.local: one key per field, so the minute
  * heartbeat rewrites `lastSeen` only, not the whole entry list.
  */
-import { DEFAULT_SETTINGS, type State } from '../types'
+import { DEFAULT_SETTINGS, IDLE_SYNC, type State } from '../types'
 import { emptyState } from './engine'
 
 export const SCHEMA_VERSION = 1
@@ -19,6 +19,8 @@ export const STATE_KEYS = [
   'pendingResume',
   'autoResumed',
   'lastSeen',
+  'account',
+  'sync',
 ] as const satisfies readonly (keyof State)[]
 
 export type StoredRecord = Partial<Record<(typeof STATE_KEYS)[number] | 'schemaVersion', unknown>>
@@ -35,6 +37,7 @@ export function stateFromRecord(rec: Record<string, unknown>): State {
   for (const k of STATE_KEYS) if (rec[k] !== undefined) s[k] = rec[k]
   const state = s as unknown as State
   state.settings = { ...DEFAULT_SETTINGS, ...(state.settings ?? {}) }
+  state.sync = { ...IDLE_SYNC, ...(state.sync ?? {}) }
   return state
 }
 

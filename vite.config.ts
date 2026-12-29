@@ -1,19 +1,19 @@
-import { defineConfig, type Plugin } from 'vite'
+import { defineConfig, loadEnv, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { resolve } from 'node:path'
 import { readFileSync } from 'node:fs'
-import { buildManifest } from './src/ext/manifest'
+import { buildManifest, type ManifestCloud } from './src/ext/manifest'
 
 const pages = resolve(import.meta.dirname, 'src/ext/pages')
 const pkg = JSON.parse(readFileSync(resolve(import.meta.dirname, 'package.json'), 'utf8')) as { version: string }
 
 /** Emit manifest.json from src/ext/manifest.ts so the version follows package.json. */
-function manifest(dev: boolean): Plugin {
+function manifest(dev: boolean, cloud?: ManifestCloud): Plugin {
   return {
     name: 'wherewent-manifest',
     generateBundle() {
-      this.emitFile({ type: 'asset', fileName: 'manifest.json', source: JSON.stringify(buildManifest(pkg.version, dev), null, 2) })
+      this.emitFile({ type: 'asset', fileName: 'manifest.json', source: JSON.stringify(buildManifest(pkg.version, dev, cloud), null, 2) })
     },
   }
 }
@@ -22,12 +22,18 @@ function manifest(dev: boolean): Plugin {
 // Entries: service worker (background.js), popup, dashboard and return-prompt pages.
 export default defineConfig(({ mode }) => {
   const dev = mode === 'development'
+  // Cloud (sign-in) is on only when all three are set; see .env.example.
+  const env = loadEnv(mode, import.meta.dirname, 'VITE_')
+  const cloud: ManifestCloud | undefined =
+    env.VITE_SUPABASE_URL && env.VITE_SUPABASE_ANON_KEY && env.VITE_WEB_APP_URL
+      ? { supabaseUrl: env.VITE_SUPABASE_URL, webAppUrl: env.VITE_WEB_APP_URL, key: env.VITE_EXTENSION_KEY || undefined }
+      : undefined
   return {
     root: pages,
     base: '',
     publicDir: resolve(import.meta.dirname, 'public'),
     envDir: import.meta.dirname,
-    plugins: [react(), tailwindcss(), manifest(dev)],
+    plugins: [react(), tailwindcss(), manifest(dev, cloud)],
     define: { __WW_DEV__: JSON.stringify(dev) },
     build: {
       outDir: resolve(import.meta.dirname, 'dist'),

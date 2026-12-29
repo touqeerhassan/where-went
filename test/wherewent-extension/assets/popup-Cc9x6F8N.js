@@ -1,7 +1,7 @@
-import { _ as p, a as IconButton, c as ProjectDot, d as cx, f as projectColorVar, i as Eyebrow, m as useWherewent, n as mount, p as require_jsx_runtime, r as Button, t as dashboardUrl, u as Wordmark, v as require_react, y as __toESM } from "./mount-CMdTbQJ_.js";
-import { a as useNow, l as a$2, n as Onboarding, o as e$4, s as e$3 } from "./Onboarding-BzSH7iQW.js";
-import { t as a$3 } from "./Play.es-DsDxLXu7.js";
-import { A as DAY, B as formatDuration, F as findProject, G as startOfDay, H as formatTime, I as findTask, L as formatClock, P as entriesWithLive, V as formatThreshold, W as recentPairs, X as totalIn, Z as totalsByProject, k as PROJECT_COLORS, q as timerElapsed } from "./storage-D-eC6S2Q.js";
+import { _ as p, a as IconButton, c as ProjectDot, d as cx, f as projectColorVar, g as r$3, i as Eyebrow, m as useWherewent, n as mount, p as require_jsx_runtime, r as Button, t as dashboardUrl, u as Wordmark, v as require_react, y as __toESM } from "./mount-Djg7AZTG.js";
+import { a as useNow, l as a$2, n as Onboarding, o as e$6, s as e$5 } from "./Onboarding-D3Gyrey8.js";
+import { t as a$3 } from "./Play.es-MMDGo-Ti.js";
+import { $ as totalIn, B as formatClock, G as formatTime, J as startOfDay, L as entriesWithLive, M as PROJECT_COLORS, N as DAY, R as findProject, U as formatDuration, W as formatThreshold, X as timerElapsed, et as totalsByProject, j as webAppLink, q as recentPairs, z as findTask } from "./storage-BW67rsAw.js";
 // node_modules/@phosphor-icons/react/dist/defs/ArrowClockwise.es.js
 var import_react = /* @__PURE__ */ __toESM(require_react(), 1);
 var a$1 = /* @__PURE__ */ new Map([
@@ -15,8 +15,20 @@ var a$1 = /* @__PURE__ */ new Map([
 	["regular", /* @__PURE__ */ import_react.createElement(import_react.Fragment, null, /* @__PURE__ */ import_react.createElement("path", { d: "M240,56v48a8,8,0,0,1-8,8H184a8,8,0,0,1,0-16H211.4L184.81,71.64l-.25-.24a80,80,0,1,0-1.67,114.78,8,8,0,0,1,11,11.63A95.44,95.44,0,0,1,128,224h-1.32A96,96,0,1,1,195.75,60L224,85.8V56a8,8,0,1,1,16,0Z" }))],
 	["thin", /* @__PURE__ */ import_react.createElement(import_react.Fragment, null, /* @__PURE__ */ import_react.createElement("path", { d: "M236,56v48a4,4,0,0,1-4,4H184a4,4,0,0,1,0-8h37.7L187.53,68.69l-.13-.12a84,84,0,1,0-1.75,120.51,4,4,0,0,1,5.5,5.82A91.43,91.43,0,0,1,128,220h-1.26A92,92,0,1,1,193,62.84l35,32.05V56a4,4,0,1,1,8,0Z" }))]
 ]);
+// node_modules/@phosphor-icons/react/dist/defs/ArrowSquareOut.es.js
+var e$4 = /* @__PURE__ */ new Map([
+	["bold", /* @__PURE__ */ import_react.createElement(import_react.Fragment, null, /* @__PURE__ */ import_react.createElement("path", { d: "M228,104a12,12,0,0,1-24,0V69l-59.51,59.51a12,12,0,0,1-17-17L187,52H152a12,12,0,0,1,0-24h64a12,12,0,0,1,12,12Zm-44,24a12,12,0,0,0-12,12v64H52V84h64a12,12,0,0,0,0-24H48A20,20,0,0,0,28,80V208a20,20,0,0,0,20,20H176a20,20,0,0,0,20-20V140A12,12,0,0,0,184,128Z" }))],
+	["duotone", /* @__PURE__ */ import_react.createElement(import_react.Fragment, null, /* @__PURE__ */ import_react.createElement("path", {
+		d: "M184,80V208a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V80a8,8,0,0,1,8-8H176A8,8,0,0,1,184,80Z",
+		opacity: "0.2"
+	}), /* @__PURE__ */ import_react.createElement("path", { d: "M224,104a8,8,0,0,1-16,0V59.32l-66.33,66.34a8,8,0,0,1-11.32-11.32L196.68,48H152a8,8,0,0,1,0-16h64a8,8,0,0,1,8,8Zm-40,24a8,8,0,0,0-8,8v72H48V80h72a8,8,0,0,0,0-16H48A16,16,0,0,0,32,80V208a16,16,0,0,0,16,16H176a16,16,0,0,0,16-16V136A8,8,0,0,0,184,128Z" }))],
+	["fill", /* @__PURE__ */ import_react.createElement(import_react.Fragment, null, /* @__PURE__ */ import_react.createElement("path", { d: "M192,136v72a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V80A16,16,0,0,1,48,64h72a8,8,0,0,1,0,16H48V208H176V136a8,8,0,0,1,16,0Zm32-96a8,8,0,0,0-8-8H152a8,8,0,0,0-5.66,13.66L172.69,72l-42.35,42.34a8,8,0,0,0,11.32,11.32L184,83.31l26.34,26.35A8,8,0,0,0,224,104Z" }))],
+	["light", /* @__PURE__ */ import_react.createElement(import_react.Fragment, null, /* @__PURE__ */ import_react.createElement("path", { d: "M222,104a6,6,0,0,1-12,0V54.49l-69.75,69.75a6,6,0,0,1-8.48-8.48L201.51,46H152a6,6,0,0,1,0-12h64a6,6,0,0,1,6,6Zm-38,26a6,6,0,0,0-6,6v72a2,2,0,0,1-2,2H48a2,2,0,0,1-2-2V80a2,2,0,0,1,2-2h72a6,6,0,0,0,0-12H48A14,14,0,0,0,34,80V208a14,14,0,0,0,14,14H176a14,14,0,0,0,14-14V136A6,6,0,0,0,184,130Z" }))],
+	["regular", /* @__PURE__ */ import_react.createElement(import_react.Fragment, null, /* @__PURE__ */ import_react.createElement("path", { d: "M224,104a8,8,0,0,1-16,0V59.32l-66.33,66.34a8,8,0,0,1-11.32-11.32L196.68,48H152a8,8,0,0,1,0-16h64a8,8,0,0,1,8,8Zm-40,24a8,8,0,0,0-8,8v72H48V80h72a8,8,0,0,0,0-16H48A16,16,0,0,0,32,80V208a16,16,0,0,0,16,16H176a16,16,0,0,0,16-16V136A8,8,0,0,0,184,128Z" }))],
+	["thin", /* @__PURE__ */ import_react.createElement(import_react.Fragment, null, /* @__PURE__ */ import_react.createElement("path", { d: "M220,104a4,4,0,0,1-8,0V49.66l-73.16,73.17a4,4,0,0,1-5.66-5.66L206.34,44H152a4,4,0,0,1,0-8h64a4,4,0,0,1,4,4Zm-36,28a4,4,0,0,0-4,4v72a4,4,0,0,1-4,4H48a4,4,0,0,1-4-4V80a4,4,0,0,1,4-4h72a4,4,0,0,0,0-8H48A12,12,0,0,0,36,80V208a12,12,0,0,0,12,12H176a12,12,0,0,0,12-12V136A4,4,0,0,0,184,132Z" }))]
+]);
 // node_modules/@phosphor-icons/react/dist/defs/ArrowsLeftRight.es.js
-var e$2 = /* @__PURE__ */ new Map([
+var e$3 = /* @__PURE__ */ new Map([
 	["bold", /* @__PURE__ */ import_react.createElement(import_react.Fragment, null, /* @__PURE__ */ import_react.createElement("path", { d: "M216.49,184.49l-32,32a12,12,0,0,1-17-17L179,188H48a12,12,0,0,1,0-24H179l-11.52-11.51a12,12,0,0,1,17-17l32,32A12,12,0,0,1,216.49,184.49Zm-145-64a12,12,0,0,0,17-17L77,92H208a12,12,0,0,0,0-24H77L88.49,56.49a12,12,0,0,0-17-17l-32,32a12,12,0,0,0,0,17Z" }))],
 	["duotone", /* @__PURE__ */ import_react.createElement(import_react.Fragment, null, /* @__PURE__ */ import_react.createElement("path", {
 		d: "M208,80v96H48V80Z",
@@ -38,6 +50,18 @@ var t$1 = /* @__PURE__ */ new Map([
 	["light", /* @__PURE__ */ import_react.createElement(import_react.Fragment, null, /* @__PURE__ */ import_react.createElement("path", { d: "M212.24,100.24l-80,80a6,6,0,0,1-8.48,0l-80-80a6,6,0,0,1,8.48-8.48L128,167.51l75.76-75.75a6,6,0,0,1,8.48,8.48Z" }))],
 	["regular", /* @__PURE__ */ import_react.createElement(import_react.Fragment, null, /* @__PURE__ */ import_react.createElement("path", { d: "M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z" }))],
 	["thin", /* @__PURE__ */ import_react.createElement(import_react.Fragment, null, /* @__PURE__ */ import_react.createElement("path", { d: "M210.83,98.83l-80,80a4,4,0,0,1-5.66,0l-80-80a4,4,0,0,1,5.66-5.66L128,170.34l77.17-77.17a4,4,0,1,1,5.66,5.66Z" }))]
+]);
+// node_modules/@phosphor-icons/react/dist/defs/CloudArrowUp.es.js
+var e$2 = /* @__PURE__ */ new Map([
+	["bold", /* @__PURE__ */ import_react.createElement(import_react.Fragment, null, /* @__PURE__ */ import_react.createElement("path", { d: "M196.49,151.51a12,12,0,0,1-17,17L168,157v51a12,12,0,0,1-24,0V157l-11.51,11.52a12,12,0,1,1-17-17l32-32a12,12,0,0,1,17,0ZM160,36A92.08,92.08,0,0,0,79,84.37,68,68,0,1,0,72,220h28a12,12,0,0,0,0-24H72a44,44,0,0,1-1.81-87.95A91.7,91.7,0,0,0,68,128a12,12,0,0,0,24,0,68,68,0,1,1,132.6,21.29,12,12,0,1,0,22.8,7.51A92.06,92.06,0,0,0,160,36Z" }))],
+	["duotone", /* @__PURE__ */ import_react.createElement(import_react.Fragment, null, /* @__PURE__ */ import_react.createElement("path", {
+		d: "M240,128a80,80,0,0,1-80,80H72A56,56,0,1,1,85.92,97.74l0,.1A80,80,0,0,1,240,128Z",
+		opacity: "0.2"
+	}), /* @__PURE__ */ import_react.createElement("path", { d: "M178.34,165.66,160,147.31V208a8,8,0,0,1-16,0V147.31l-18.34,18.35a8,8,0,0,1-11.32-11.32l32-32a8,8,0,0,1,11.32,0l32,32a8,8,0,0,1-11.32,11.32ZM160,40A88.08,88.08,0,0,0,81.29,88.68,64,64,0,1,0,72,216h40a8,8,0,0,0,0-16H72a48,48,0,0,1,0-96c1.1,0,2.2,0,3.29.12A88,88,0,0,0,72,128a8,8,0,0,0,16,0,72,72,0,1,1,100.8,66,8,8,0,0,0,3.2,15.34,7.9,7.9,0,0,0,3.2-.68A88,88,0,0,0,160,40Z" }))],
+	["fill", /* @__PURE__ */ import_react.createElement(import_react.Fragment, null, /* @__PURE__ */ import_react.createElement("path", { d: "M247.93,124.52C246.11,77.54,207.07,40,160.06,40A88.1,88.1,0,0,0,81.29,88.67h0A87.48,87.48,0,0,0,72,127.73,8.18,8.18,0,0,1,64.57,136,8,8,0,0,1,56,128a103.66,103.66,0,0,1,5.34-32.92,4,4,0,0,0-4.75-5.18A64.09,64.09,0,0,0,8,152c0,35.19,29.75,64,65,64H160A88.09,88.09,0,0,0,247.93,124.52Zm-50.27,9.14a8,8,0,0,1-11.32,0L168,115.31V176a8,8,0,0,1-16,0V115.31l-18.34,18.35a8,8,0,0,1-11.32-11.32l32-32a8,8,0,0,1,11.32,0l32,32A8,8,0,0,1,197.66,133.66Z" }))],
+	["light", /* @__PURE__ */ import_react.createElement(import_react.Fragment, null, /* @__PURE__ */ import_react.createElement("path", { d: "M188.24,164.24a6,6,0,0,1-8.48,0L158,142.49V208a6,6,0,0,1-12,0V142.49l-21.76,21.75a6,6,0,0,1-8.48-8.48l32-32a6,6,0,0,1,8.48,0l32,32A6,6,0,0,1,188.24,164.24ZM160,42A86.1,86.1,0,0,0,82.43,90.88,62,62,0,1,0,72,214h40a6,6,0,0,0,0-12H72a50,50,0,0,1,0-100,50.68,50.68,0,0,1,5.91.36A85.54,85.54,0,0,0,74,128a6,6,0,0,0,12,0,74,74,0,1,1,103.6,67.85,6,6,0,0,0,4.8,11A86,86,0,0,0,160,42Z" }))],
+	["regular", /* @__PURE__ */ import_react.createElement(import_react.Fragment, null, /* @__PURE__ */ import_react.createElement("path", { d: "M178.34,165.66,160,147.31V208a8,8,0,0,1-16,0V147.31l-18.34,18.35a8,8,0,0,1-11.32-11.32l32-32a8,8,0,0,1,11.32,0l32,32a8,8,0,0,1-11.32,11.32ZM160,40A88.08,88.08,0,0,0,81.29,88.68,64,64,0,1,0,72,216h40a8,8,0,0,0,0-16H72a48,48,0,0,1,0-96c1.1,0,2.2,0,3.29.12A88,88,0,0,0,72,128a8,8,0,0,0,16,0,72,72,0,1,1,100.8,66,8,8,0,0,0,3.2,15.34,7.9,7.9,0,0,0,3.2-.68A88,88,0,0,0,160,40Z" }))],
+	["thin", /* @__PURE__ */ import_react.createElement(import_react.Fragment, null, /* @__PURE__ */ import_react.createElement("path", { d: "M186.83,162.83a4,4,0,0,1-5.66,0L156,137.66V208a4,4,0,0,1-8,0V137.66l-25.17,25.17a4,4,0,0,1-5.66-5.66l32-32a4,4,0,0,1,5.66,0l32,32A4,4,0,0,1,186.83,162.83ZM160,44A84.09,84.09,0,0,0,83.61,93.13,60,60,0,1,0,72,212h40a4,4,0,0,0,0-8H72a52,52,0,1,1,8.57-103.27A83.45,83.45,0,0,0,76,128a4,4,0,0,0,8,0,76,76,0,1,1,106.4,69.68,4,4,0,0,0,1.6,7.66,3.92,3.92,0,0,0,1.6-.33A84,84,0,0,0,160,44Z" }))]
 ]);
 // node_modules/@phosphor-icons/react/dist/defs/Pause.es.js
 var e$1 = /* @__PURE__ */ new Map([
@@ -64,19 +88,26 @@ var a = /* @__PURE__ */ new Map([
 	["thin", /* @__PURE__ */ import_react.createElement(import_react.Fragment, null, /* @__PURE__ */ import_react.createElement("path", { d: "M200,44H56A12,12,0,0,0,44,56V200a12,12,0,0,0,12,12H200a12,12,0,0,0,12-12V56A12,12,0,0,0,200,44Zm4,156a4,4,0,0,1-4,4H56a4,4,0,0,1-4-4V56a4,4,0,0,1,4-4H200a4,4,0,0,1,4,4Z" }))]
 ]);
 // node_modules/@phosphor-icons/react/dist/csr/ArrowClockwise.es.js
-var r$1 = import_react.forwardRef((e, c) => /* @__PURE__ */ import_react.createElement(p, {
+var r$2 = import_react.forwardRef((e, c) => /* @__PURE__ */ import_react.createElement(p, {
 	ref: c,
 	...e,
 	weights: a$1
 }));
-r$1.displayName = "ArrowClockwiseIcon";
+r$2.displayName = "ArrowClockwiseIcon";
+// node_modules/@phosphor-icons/react/dist/csr/ArrowSquareOut.es.js
+var o$1 = import_react.forwardRef((e, t) => /* @__PURE__ */ import_react.createElement(p, {
+	ref: t,
+	...e,
+	weights: e$4
+}));
+o$1.displayName = "ArrowSquareOutIcon";
 // node_modules/@phosphor-icons/react/dist/csr/ArrowsLeftRight.es.js
-var r = import_react.forwardRef((t, e) => /* @__PURE__ */ import_react.createElement(p, {
+var r$1 = import_react.forwardRef((t, e) => /* @__PURE__ */ import_react.createElement(p, {
 	ref: e,
 	...t,
-	weights: e$2
+	weights: e$3
 }));
-r.displayName = "ArrowsLeftRightIcon";
+r$1.displayName = "ArrowsLeftRightIcon";
 // node_modules/@phosphor-icons/react/dist/csr/CaretDown.es.js
 var e = import_react.forwardRef((r, t) => /* @__PURE__ */ import_react.createElement(p, {
 	ref: t,
@@ -84,6 +115,13 @@ var e = import_react.forwardRef((r, t) => /* @__PURE__ */ import_react.createEle
 	weights: t$1
 }));
 e.displayName = "CaretDownIcon";
+// node_modules/@phosphor-icons/react/dist/csr/CloudArrowUp.es.js
+var r = import_react.forwardRef((e, t) => /* @__PURE__ */ import_react.createElement(p, {
+	ref: t,
+	...e,
+	weights: e$2
+}));
+r.displayName = "CloudArrowUpIcon";
 // node_modules/@phosphor-icons/react/dist/csr/Pause.es.js
 var o = import_react.forwardRef((a, r) => /* @__PURE__ */ import_react.createElement(p, {
 	ref: r,
@@ -98,11 +136,278 @@ var t = import_react.forwardRef((e, r) => /* @__PURE__ */ import_react.createEle
 	weights: a
 }));
 t.displayName = "StopIcon";
-// src/extension/Popup.tsx
+// src/extension/Account.tsx
+/**
+* Account pieces of the popup (cloud mode): the sign-in view, the signed-in
+* account view, the local-history prompt, web-app links and sync status.
+* They only appear in builds with cloud config; local builds never show them.
+*/
 var import_jsx_runtime = require_jsx_runtime();
+function initials(name, email) {
+	const parts = (name ?? email.split("@")[0]).trim().split(/\s+/).filter(Boolean);
+	return ((parts[0]?.[0] ?? "?") + (parts[1]?.[0] ?? "")).toUpperCase();
+}
+function Avatar({ name, email, size = 24 }) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+		"aria-hidden": "true",
+		className: "inline-flex shrink-0 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-on-primary",
+		style: {
+			width: size,
+			height: size
+		},
+		children: initials(name, email)
+	});
+}
+/** Signed out: why you'd sign in, and the way back. */
+function SignInView({ links, onBack, localEntries }) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "flex h-full flex-col gap-3.5 px-5 pt-5 pb-4",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+				variant: "ghost",
+				size: "sm",
+				className: "-ml-2 self-start",
+				onClick: onBack,
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(r$3, {
+					size: 14,
+					"aria-hidden": "true"
+				}), " Back"]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Eyebrow, { children: "Account" }),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+				className: "font-display text-[26px] leading-tight font-semibold",
+				children: "Track with your team"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+				className: "text-sm leading-relaxed text-ink-2",
+				children: "Sign in to sync your time and share it with your team. You don't need to: without an account Wherewent works as it does now, and nothing leaves this browser."
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+				variant: "primary",
+				size: "lg",
+				className: "w-full",
+				onClick: links.signIn,
+				children: ["Sign in or create an account ", /* @__PURE__ */ (0, import_jsx_runtime.jsx)(o$1, {
+					size: 16,
+					"aria-hidden": "true"
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+				className: "-mt-1 text-[12px] text-ink-3",
+				children: "Continue with Google in the web app, then click Connect. You come straight back here, signed in."
+			}),
+			localEntries > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "rounded-lg border border-line bg-bg p-3",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "text-[13px] font-semibold",
+					children: "You have local entries"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+					className: "mt-1 text-[12px] leading-relaxed text-ink-2",
+					children: [
+						"After signing in you'll choose whether to upload your ",
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "tnum",
+							children: localEntries
+						}),
+						" local entries to your workspace or keep them on this device."
+					]
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+				variant: "ghost",
+				className: "mt-auto",
+				onClick: onBack,
+				children: "Not now, keep using it locally"
+			})
+		]
+	});
+}
+/** Signed in: who and where, and sign out. */
+function AccountView({ onBack }) {
+	const [state, store] = useWherewent();
+	const [busy, setBusy] = (0, import_react.useState)(false);
+	const [confirm, setConfirm] = (0, import_react.useState)(false);
+	const a = state.account;
+	if (!a) return null;
+	const pending = state.sync.pending;
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "flex h-full flex-col gap-3 px-5 pt-5 pb-4",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+				variant: "ghost",
+				size: "sm",
+				className: "-ml-2 self-start",
+				onClick: onBack,
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(r$3, {
+					size: 14,
+					"aria-hidden": "true"
+				}), " Back"]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Eyebrow, { children: "Account" }),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex items-center gap-3",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Avatar, {
+					name: a.name,
+					email: a.email,
+					size: 40
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "min-w-0",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "truncate text-sm font-semibold",
+						children: a.name ?? a.email
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "truncate text-[12px] text-ink-3",
+						children: a.email
+					})]
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "rounded-lg border border-line bg-surface p-3 text-[13px]",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "font-semibold",
+					children: a.workspaceName
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "text-[12px] text-ink-3 capitalize",
+					children: a.role
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SyncLine, {
+				state,
+				long: true
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "mt-auto flex flex-col gap-2",
+				children: [
+					confirm && pending > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+						role: "alert",
+						className: "text-[12px] text-away",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "tnum",
+								children: pending
+							}),
+							" change",
+							pending > 1 ? "s have" : " has",
+							" not reached the server yet. Signing out now loses",
+							pending > 1 ? " them" : " it",
+							"."
+						]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+						disabled: busy,
+						onClick: async () => {
+							if (pending > 0 && !confirm) return setConfirm(true);
+							setBusy(true);
+							await store.cloud?.signOut();
+						},
+						children: confirm && pending > 0 ? "Sign out anyway" : "Sign out"
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-[12px] text-ink-3",
+						children: "Signing out brings back the local data you had before you signed in."
+					})
+				]
+			})
+		]
+	});
+}
+/** Shown once after sign-in when there is local history to decide about. */
+function LocalHistoryBanner({ state }) {
+	const [, store] = useWherewent();
+	const [busy, setBusy] = (0, import_react.useState)(null);
+	const a = state.account;
+	if (!a || a.localEntries <= 0) return null;
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		role: "status",
+		className: "flex flex-col gap-2 rounded-lg border border-primary/40 bg-primary-soft p-3",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+			className: "flex items-start gap-2 text-[13px] text-ink",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(r, {
+				size: 18,
+				className: "mt-0.5 shrink-0 text-primary-ink",
+				"aria-hidden": "true"
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+					className: "font-semibold",
+					children: [
+						"Upload your ",
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "tnum",
+							children: a.localEntries
+						}),
+						" local entries to ",
+						a.workspaceName,
+						"?"
+					]
+				}),
+				" ",
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+					className: "text-ink-2",
+					children: ["Projects are matched by name", a.role === "member" ? "; entries for projects you are not on stay local." : ", and missing ones are created."]
+				})
+			] })]
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "flex gap-1.5",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+				size: "sm",
+				variant: "primary",
+				disabled: !!busy,
+				onClick: async () => (setBusy("upload"), await store.cloud?.decideLocal("upload")),
+				children: busy === "upload" ? "Uploading…" : "Upload"
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+				size: "sm",
+				variant: "ghost",
+				disabled: !!busy,
+				onClick: async () => (setBusy("keep"), await store.cloud?.decideLocal("keep")),
+				children: "Keep on this device"
+			})]
+		})]
+	});
+}
+function WebLinks({ links }) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("nav", {
+		"aria-label": "Web app",
+		className: "flex gap-1.5 px-3 pb-3",
+		children: [
+			["Reports", "/reports"],
+			["Team", "/team"],
+			["Projects", "/projects"]
+		].map(([label, path]) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+			size: "sm",
+			className: "flex-1",
+			onClick: () => links.open(path),
+			children: [
+				label,
+				" ",
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(o$1, {
+					size: 12,
+					"aria-hidden": "true"
+				})
+			]
+		}, path))
+	});
+}
+function SyncLine({ state, long = false }) {
+	const s = state.sync;
+	const text = s.error ? long ? s.error : "Sync problem" : s.offline ? s.pending ? `Offline, ${s.pending} waiting` : "Offline" : s.pending ? `Syncing ${s.pending}…` : s.lastSyncedAt ? long ? `Synced at ${formatTime(s.lastSyncedAt)}` : "Synced" : "Not synced yet";
+	const tone = s.error ? "text-danger" : s.offline || s.pending ? "text-away" : "text-primary-ink";
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+		className: cx("inline-flex items-center gap-1", tone),
+		title: s.error ?? void 0,
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+			"aria-hidden": "true",
+			children: "●"
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+			className: long ? "text-[12px]" : "",
+			children: text
+		})]
+	});
+}
+// src/extension/Popup.tsx
 /** The toolbar popup: 380 x 560. */
-function Popup({ onOpenDashboard, frozenAt }) {
+function Popup({ onOpenDashboard, frozenAt, cloud }) {
 	const [state] = useWherewent();
+	const [view, setView] = (0, import_react.useState)("main");
 	const ticking = frozenAt === void 0 && !!state.active;
 	const live = useNow(ticking);
 	const now = frozenAt ?? live;
@@ -110,22 +415,49 @@ function Popup({ onOpenDashboard, frozenAt }) {
 	const todayMs = totalIn(entriesWithLive(state, now), dayStart, dayStart + DAY);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 		className: "ww-popup flex h-[560px] w-[380px] flex-col overflow-hidden bg-bg text-ink",
-		children: state.onboarded ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		children: cloud && view === "account" ? state.account ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AccountView, { onBack: () => setView("main") }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SignInView, {
+			links: cloud,
+			onBack: () => setView("main"),
+			localEntries: state.entries.length
+		}) : state.onboarded ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
-				className: "flex h-12 shrink-0 items-center justify-between border-b border-line bg-surface px-3",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Wordmark, {}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex items-center gap-1",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-						className: "mr-1 text-[12px] text-ink-3",
-						children: ["Today ", /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "tnum font-semibold text-ink",
-							children: formatDuration(todayMs)
-						})]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(IconButton, {
-						label: "Open dashboard",
-						onClick: onOpenDashboard,
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(a$2, { size: 18 })
-					})]
+				className: "flex h-12 shrink-0 items-center justify-between gap-2 border-b border-line bg-surface px-3",
+				children: [state.account ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "min-w-0 truncate font-display text-[16px] font-semibold",
+					title: state.account.workspaceName,
+					children: state.account.workspaceName
+				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Wordmark, {}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex shrink-0 items-center gap-1",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+							className: "mr-1 text-[12px] text-ink-3",
+							children: ["Today ", /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "tnum font-semibold text-ink",
+								children: formatDuration(todayMs)
+							})]
+						}),
+						!state.account && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(IconButton, {
+							label: "Open dashboard",
+							onClick: onOpenDashboard,
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(a$2, { size: 18 })
+						}),
+						cloud && (state.account ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							"aria-label": "Account",
+							title: "Account",
+							onClick: () => setView("account"),
+							className: "rounded-full p-0.5 hover:bg-surface-2",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Avatar, {
+								name: state.account.name,
+								email: state.account.email
+							})
+						}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+							size: "sm",
+							variant: "ghost",
+							onClick: () => setView("account"),
+							children: "Account"
+						}))
+					]
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("main", {
@@ -135,6 +467,7 @@ function Popup({ onOpenDashboard, frozenAt }) {
 					now
 				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(IdleView, { state })
 			}),
+			cloud && state.account && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(WebLinks, { links: cloud }),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("footer", {
 				className: "flex h-8 shrink-0 items-center justify-between border-t border-line px-3 text-2xs text-ink-3",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
@@ -146,9 +479,9 @@ function Popup({ onOpenDashboard, frozenAt }) {
 					" idle ·",
 					" ",
 					state.settings.onReturn === "ask" ? "Asks on return" : "Auto-resumes"
-				] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Stored on this device" })]
+				] }), state.account ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SyncLine, { state }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Stored on this device" })]
 			})
-		] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Onboarding, {})
+		] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Onboarding, { onSignIn: cloud ? () => setView("account") : void 0 })
 	});
 }
 function IdleView({ state }) {
@@ -164,7 +497,24 @@ function IdleView({ state }) {
 	(0, import_react.useEffect)(() => {
 		if (!project && active[0]) setProjectId(active[0].id);
 	}, [project, active]);
-	if (active.length === 0) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NoProjects, {});
+	if (active.length === 0) return state.account && state.account.role === "member" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "flex h-full flex-col items-center justify-center gap-3 p-6 text-center",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LocalHistoryBanner, { state }),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+				className: "font-display text-xl font-semibold",
+				children: "No projects assigned yet"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+				className: "max-w-[260px] text-[13px] leading-relaxed text-ink-2",
+				children: [
+					"Ask the owner of ",
+					state.account.workspaceName,
+					" to add you to a project. It appears here as soon as they do."
+				]
+			})
+		]
+	}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NoProjects, {});
 	const start = () => project && store.start({
 		projectId,
 		taskName: task
@@ -173,6 +523,7 @@ function IdleView({ state }) {
 		className: "flex flex-col gap-4 p-3",
 		children: [
 			state.pendingResume?.returnedAt != null && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PendingReturnBanner, { state }),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LocalHistoryBanner, { state }),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
 				className: "flex flex-col gap-3",
 				onSubmit: (e) => {
@@ -298,7 +649,7 @@ function PairButton({ pair, onClick, verb }) {
 					size: 14,
 					weight: "fill",
 					"aria-hidden": "true"
-				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(r, {
+				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(r$1, {
 					size: 14,
 					"aria-hidden": "true"
 				})
@@ -347,7 +698,7 @@ function NoProjects() {
 						type: "submit",
 						variant: "primary",
 						disabled: !name.trim(),
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(e$3, {
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(e$5, {
 							size: 16,
 							"aria-hidden": "true"
 						}), "Add"]
@@ -568,7 +919,7 @@ function SwitchRow({ pair, onClick, first }) {
 					children: [" / ", pair.task?.name ?? "No task"]
 				})]
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(r, {
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(r$1, {
 				size: 14,
 				className: "text-ink-3 group-hover:text-primary-ink",
 				"aria-hidden": "true"
@@ -598,7 +949,7 @@ function AutoResumeBanner({ state, onSwitch, onDismiss }) {
 		role: "status",
 		className: "flex items-start gap-2.5 rounded-lg border border-primary/40 bg-primary-soft p-3",
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(r$1, {
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(r$2, {
 				size: 18,
 				className: "mt-0.5 shrink-0 text-primary-ink",
 				"aria-hidden": "true"
@@ -639,7 +990,7 @@ function AutoResumeBanner({ state, onSwitch, onDismiss }) {
 				label: "Dismiss",
 				className: "-mr-1 size-7",
 				onClick: onDismiss ?? (() => store.dismissAutoResumeNotice()),
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(e$4, { size: 14 })
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(e$6, { size: 14 })
 			})
 		]
 	});
@@ -710,13 +1061,26 @@ function PendingReturnBanner({ state }) {
 	});
 }
 // src/ext/popup.tsx
-mount(() => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Popup, { onOpenDashboard: async () => {
-	const [tab] = await chrome.tabs.query({ url: dashboardUrl() });
+/** Focus an open tab whose URL starts with `url`, or open a new one; then close the popup. */
+async function openTab(url, match = url) {
+	const [tab] = await chrome.tabs.query({ url: `${match}*` });
 	if (tab?.id != null) {
-		await chrome.tabs.update(tab.id, { active: true });
+		await chrome.tabs.update(tab.id, {
+			active: true,
+			url
+		});
 		if (tab.windowId != null) await chrome.windows.update(tab.windowId, { focused: true });
-	} else await chrome.tabs.create({ url: dashboardUrl() });
+	} else await chrome.tabs.create({ url });
 	window.close();
-} }));
+}
+var web = webAppLink("/");
+var cloud = web ? {
+	signIn: () => void openTab(`${webAppLink("/connect")}?ext=${chrome.runtime.id}`, web),
+	open: (path) => void openTab(webAppLink(path), web)
+} : void 0;
+mount(() => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Popup, {
+	cloud,
+	onOpenDashboard: () => void openTab(dashboardUrl())
+}));
 
-//# sourceMappingURL=popup-8ib9eXMG.js.map
+//# sourceMappingURL=popup-Cc9x6F8N.js.map

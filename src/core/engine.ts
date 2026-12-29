@@ -12,6 +12,7 @@
  */
 import {
   DEFAULT_SETTINGS,
+  IDLE_SYNC,
   MIN_IDLE_SEC,
   RETENTION_DAYS,
   type ActiveTimer,
@@ -58,7 +59,8 @@ export interface TaskRef {
 
 export type ReturnChoice = { action: 'resume' } | ({ action: 'switch' } & TaskRef) | { action: 'stay' }
 
-export const newId = (prefix: string) => `${prefix}_${crypto.randomUUID()}`
+/** Plain UUIDs: the same ids work locally and as Postgres primary keys in cloud mode. */
+export const newId = (_kind: 'e' | 't' | 'p' | 'a') => crypto.randomUUID()
 
 export function emptyState(): State {
   return {
@@ -73,6 +75,8 @@ export function emptyState(): State {
     pendingResume: null,
     autoResumed: null,
     lastSeen: null,
+    account: null,
+    sync: { ...IDLE_SYNC },
   }
 }
 
@@ -285,6 +289,9 @@ export function dismissAutoResumeNotice(s: State): Step {
 /* ------------------------------------------------------------- retention */
 
 export function prune(s: State, now: number): State {
+  // Signed in, the server keeps the history and the local list is only a
+  // recent cache. Pruning it would look like deletions and sync them.
+  if (s.account) return s
   const cutoff = now - RETENTION_DAYS * DAY
   if (!s.entries.some((e) => e.end < cutoff) && !s.away.some((a) => a.end < cutoff)) return s
   return { ...s, entries: s.entries.filter((e) => e.end >= cutoff), away: s.away.filter((a) => a.end >= cutoff) }

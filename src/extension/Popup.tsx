@@ -31,17 +31,21 @@ import {
 import { useNow } from './hooks'
 import { Button, Eyebrow, IconButton, ProjectDot, Wordmark, cx, projectColorVar } from './ui'
 import { Onboarding } from './Onboarding'
+import { AccountView, Avatar, LocalHistoryBanner, SignInView, SyncLine, WebLinks, type CloudLinks } from './Account'
 import { PROJECT_COLORS } from '../types'
 
 export interface PopupProps {
   onOpenDashboard?: () => void
+  /** Cloud builds only: how the popup reaches the web app. Absent = local-only. */
+  cloud?: CloudLinks
   /** Landing demos render a static, non-ticking popup. */
   frozenAt?: number
 }
 
 /** The toolbar popup: 380 x 560. */
-export function Popup({ onOpenDashboard, frozenAt }: PopupProps) {
+export function Popup({ onOpenDashboard, frozenAt, cloud }: PopupProps) {
   const [state] = useWherewent()
+  const [view, setView] = useState<'main' | 'account'>('main')
   const ticking = frozenAt === undefined && !!state.active
   const live = useNow(ticking)
   const now = frozenAt ?? live
@@ -50,32 +54,57 @@ export function Popup({ onOpenDashboard, frozenAt }: PopupProps) {
 
   return (
     <div className="ww-popup flex h-[560px] w-[380px] flex-col overflow-hidden bg-bg text-ink">
-      {state.onboarded ? (
+      {cloud && view === 'account' ? (
+        state.account ? (
+          <AccountView onBack={() => setView('main')} />
+        ) : (
+          <SignInView links={cloud} onBack={() => setView('main')} localEntries={state.entries.length} />
+        )
+      ) : state.onboarded ? (
         <>
-          <header className="flex h-12 shrink-0 items-center justify-between border-b border-line bg-surface px-3">
-            <Wordmark />
-            <div className="flex items-center gap-1">
+          <header className="flex h-12 shrink-0 items-center justify-between gap-2 border-b border-line bg-surface px-3">
+            {state.account ? (
+              <p className="min-w-0 truncate font-display text-[16px] font-semibold" title={state.account.workspaceName}>
+                {state.account.workspaceName}
+              </p>
+            ) : (
+              <Wordmark />
+            )}
+            <div className="flex shrink-0 items-center gap-1">
               <p className="mr-1 text-[12px] text-ink-3">
                 Today <span className="tnum font-semibold text-ink">{formatDuration(todayMs)}</span>
               </p>
-              <IconButton label="Open dashboard" onClick={onOpenDashboard}>
-                <ChartBarIcon size={18} />
-              </IconButton>
+              {!state.account && (
+                <IconButton label="Open dashboard" onClick={onOpenDashboard}>
+                  <ChartBarIcon size={18} />
+                </IconButton>
+              )}
+              {cloud &&
+                (state.account ? (
+                  <button type="button" aria-label="Account" title="Account" onClick={() => setView('account')} className="rounded-full p-0.5 hover:bg-surface-2">
+                    <Avatar name={state.account.name} email={state.account.email} />
+                  </button>
+                ) : (
+                  <Button size="sm" variant="ghost" onClick={() => setView('account')}>
+                    Account
+                  </Button>
+                ))}
             </div>
           </header>
           <main className="min-h-0 flex-1 overflow-y-auto">
             {state.active || state.paused ? <RunningView state={state} now={now} /> : <IdleView state={state} />}
           </main>
+          {cloud && state.account && <WebLinks links={cloud} />}
           <footer className="flex h-8 shrink-0 items-center justify-between border-t border-line px-3 text-2xs text-ink-3">
             <span>
               Stops after <span className="tnum">{formatThreshold(state.settings.idleThresholdSec)}</span> idle ·{' '}
               {state.settings.onReturn === 'ask' ? 'Asks on return' : 'Auto-resumes'}
             </span>
-            <span>Stored on this device</span>
+            {state.account ? <SyncLine state={state} /> : <span>Stored on this device</span>}
           </footer>
         </>
       ) : (
-        <Onboarding />
+        <Onboarding onSignIn={cloud ? () => setView('account') : undefined} />
       )}
     </div>
   )
@@ -98,13 +127,25 @@ function IdleView({ state }: { state: State }) {
     if (!project && active[0]) setProjectId(active[0].id)
   }, [project, active])
 
-  if (active.length === 0) return <NoProjects />
+  if (active.length === 0)
+    return state.account && state.account.role === 'member' ? (
+      <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
+        <LocalHistoryBanner state={state} />
+        <p className="font-display text-xl font-semibold">No projects assigned yet</p>
+        <p className="max-w-[260px] text-[13px] leading-relaxed text-ink-2">
+          Ask the owner of {state.account.workspaceName} to add you to a project. It appears here as soon as they do.
+        </p>
+      </div>
+    ) : (
+      <NoProjects />
+    )
 
   const start = () => project && store.start({ projectId, taskName: task })
 
   return (
     <div className="flex flex-col gap-4 p-3">
       {state.pendingResume?.returnedAt != null && <PendingReturnBanner state={state} />}
+      <LocalHistoryBanner state={state} />
       <form
         className="flex flex-col gap-3"
         onSubmit={(e) => {

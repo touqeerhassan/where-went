@@ -85,6 +85,32 @@ export interface Settings {
   autoResumeMaxAwayMin: number
 }
 
+export type MemberRole = 'owner' | 'admin' | 'member'
+
+/** Present only when signed in to a Wherewent account (cloud mode). */
+export interface Account {
+  userId: string
+  email: string
+  name: string | null
+  workspaceId: string
+  workspaceName: string
+  role: MemberRole
+  workspaces: { id: string; name: string; role: MemberRole }[]
+  /** Entries kept from before sign-in that the user has not decided to upload or keep local. */
+  localEntries: number
+}
+
+export interface SyncStatus {
+  /** Changes waiting to reach the server. */
+  pending: number
+  lastSyncedAt: number | null
+  /** Last error that needs attention (not plain offline). */
+  error: string | null
+  offline: boolean
+}
+
+export const IDLE_SYNC: SyncStatus = { pending: 0, lastSyncedAt: null, error: null, offline: false }
+
 export interface State {
   onboarded: boolean
   projects: Project[]
@@ -98,6 +124,8 @@ export interface State {
   autoResumed: AutoResumeNotice | null
   /** Heartbeat written every minute; used to cap entries after sleep or a closed browser. */
   lastSeen: number | null
+  account: Account | null
+  sync: SyncStatus
 }
 
 export const DEFAULT_SETTINGS: Settings = {
