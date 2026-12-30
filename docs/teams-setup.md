@@ -16,12 +16,13 @@ The extension stays light. Sign-in happens in the web app, which hands the exten
 
 ## 1. Supabase project
 
-The project could not be created from this session: the "FeedbackPop" organization is administered by another account, and that account is at its free-project limit. Pick one:
+The project is **Where Went Prod** (ref `wfwehitpxzdzsyobifac`, us-east-2), in the "Where Went" organization. Already done through the Supabase connector:
 
-- Upgrade that organization to Pro (about $25 a month, which you need before real customers anyway).
-- Create your own organization in the Supabase dashboard (New organization, Free plan). You get your own free-project allowance, and the connector can create the project there.
+- Migrations `20261229000001` to `20261229000003` are applied: the schema, Realtime for time entries and active timers, and function privileges.
+- The `extension-login` function is deployed with JWT verification off. It is called with a single-use code, not a user token.
+- The security advisor's remaining notes are intentional. `invite_preview` is callable without signing in, for the join page. Signed-in users can call the helpers, which row-level security needs, and the RPCs, each of which checks the caller's role. `extension_login_codes` has no policies on purpose, so no client can reach it.
 
-Once the project exists, I apply the migration and deploy the function through the Supabase connector. To do it by hand instead:
+To redo it by hand on another project:
 
 ```bash
 npx supabase link --project-ref <ref>
@@ -34,8 +35,6 @@ npx supabase db push
 ```bash
 npx supabase functions deploy extension-login --no-verify-jwt
 ```
-
-`--no-verify-jwt` is required: the function is called with a single-use code, not a user token.
 
 ## 2. Google sign-in
 
@@ -51,18 +50,22 @@ No email provider is needed. Google confirms the address, invites are links, and
 
 ## 3. Environment
 
-Copy the values into `.env` (see `.env.example` for every variable):
+`.env` stays local-only, so `npm run build` still makes the extension with no network access. Cloud settings live in `.env.cloud` and are used by the `cloud` mode scripts:
 
-```
-VITE_SUPABASE_URL=https://<ref>.supabase.co
-VITE_SUPABASE_ANON_KEY=<anon / publishable key>
-VITE_WEB_APP_URL=http://localhost:5174
-VITE_EXTENSION_IDS=ndapdlfpehlggnbcfcoljpingdmeageb
-```
+| Script | What |
+|---|---|
+| `npm run build:cloud` | The extension with Account → Sign in, written to `dist/` |
+| `npm run dev:web` | The web app at http://localhost:5174 |
+| `npm run build:web` | The web app for hosting, written to `dist-web/` (needs a single-page-app fallback; `_redirects` is included) |
+| `npm run e2e:cloud` | The live end-to-end test (see below) |
 
-The anon key is public by design. Row-level security is what protects the data, and the tests cover it.
+Everything in `.env.cloud` is public by design. The publishable key only grants what row-level security allows. Before shipping:
 
-`VITE_EXTENSION_KEY` in `.env` pins the development extension ID to `ndapdlfpehlggnbcfcoljpingdmeageb`, so the web app knows which extension to talk to. It is a public key, not a secret. After the first Chrome Web Store upload, add the store's ID to `VITE_EXTENSION_IDS`, and optionally swap in the store's public key (Developer Dashboard → Package → View public key) so unpacked and store builds share one ID.
+- Point `VITE_WEB_APP_URL` at the deployed web app.
+- Set `VITE_ENABLE_PASSWORD_LOGIN=false`.
+- In Supabase, under Authentication → Sign In / Providers → Email, turn off **Allow new users to sign up**. The web app is Google-only, and leaving email sign-ups on lets anyone create accounts through the API.
+
+`VITE_EXTENSION_KEY` in `.env` pins the development extension ID to `ndapdlfpehlggnbcfcoljpingdmeageb`, so the web app knows which extension to talk to. It is a public key, not a secret. After the first Chrome Web Store upload, add the store's ID to `VITE_EXTENSION_IDS`.
 
 ## 4. Run it
 
@@ -70,22 +73,28 @@ The anon key is public by design. Row-level security is what protects the data, 
 npm run dev:web
 ```
 
-This starts the web app at http://localhost:5174.
-
 ```bash
-npm run build
+npm run build:cloud
 ```
 
-With the cloud variables set, this builds the extension with Account → Sign in. Load `dist/` unpacked. Then:
+Load `dist/` unpacked. Then:
 
 1. Click the toolbar icon, then Account → Sign in or create an account. The web app opens.
-2. Continue with Google, then click **Connect**.
-3. The popup now shows your workspace, your projects and the sync status. Track as usual.
+2. Continue with Google (or use a test password), then click **Connect**.
+3. The popup shows your workspace, projects and sync status. Track as usual.
 4. Entries appear on the web app's **My time** page within seconds.
 
-### Test accounts without Google
+### Test accounts and the live end-to-end test
 
-Set `VITE_ENABLE_PASSWORD_LOGIN=true` for development, and create users in the Supabase dashboard (Authentication → Users → Add user, "Auto confirm"). The signup trigger gives each one a profile and a workspace.
+Create confirmed email/password users in the Supabase dashboard (Authentication → Users → Add user, "Auto confirm user"). The signup trigger gives each one a profile and a workspace.
+
+`npm run e2e:cloud` (Linux, Xvfb) drives the whole milestone against the real project with two such users, `e2e-owner@wherewent.test` and `e2e-member@wherewent.test`, sharing one password passed in `E2E_PASSWORD`:
+
+```bash
+E2E_PASSWORD='...' npm run e2e:cloud
+```
+
+It covers local use, sign-in through the web app, the code handoff, uploading local history, a real idle stop and return, sync of entries, tasks, away periods and the active timer, the web app updating live, sign-out restoring local data, and a member who joins by invite and sees only the assigned project. Delete the two users afterwards; their workspaces and data go with them.
 
 ## Security notes for review
 

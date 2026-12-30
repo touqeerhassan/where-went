@@ -1,4 +1,4 @@
-import { _ as p, a as IconButton, c as ProjectDot, d as cx, g as r, h as r$1, m as useWherewent, p as require_jsx_runtime, r as Button, s as LogoMark, v as require_react, y as __toESM } from "./mount-Djg7AZTG.js";
+import { _ as p, a as IconButton, c as ProjectDot, d as cx, g as r, h as r$1, m as useWherewent, p as require_jsx_runtime, r as Button, s as LogoMark, v as require_react, y as __toESM } from "./mount-Beov-z5-.js";
 import { M as PROJECT_COLORS, W as formatThreshold } from "./storage-BW67rsAw.js";
 // node_modules/@phosphor-icons/react/dist/defs/ChartBar.es.js
 var import_react = /* @__PURE__ */ __toESM(require_react(), 1);
@@ -462,4 +462,4 @@ function ChoiceCard({ name, checked, onChange, title, badge, children }) {
 }
 export { useNow as a, e$3 as c, idleThresholdOptions as i, a as l, Onboarding as n, e as o, MAX_AWAY_OPTIONS_MIN as r, e$1 as s, ChoiceCard as t };
 
-//# sourceMappingURL=Onboarding-D3Gyrey8.js.map
+//# sourceMappingURL=Onboarding-BldZ6kOA.js.map

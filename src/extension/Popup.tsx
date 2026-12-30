@@ -128,16 +128,26 @@ function IdleView({ state }: { state: State }) {
   }, [project, active])
 
   if (active.length === 0)
-    return state.account && state.account.role === 'member' ? (
-      <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
-        <LocalHistoryBanner state={state} />
-        <p className="font-display text-xl font-semibold">No projects assigned yet</p>
-        <p className="max-w-[260px] text-[13px] leading-relaxed text-ink-2">
-          Ask the owner of {state.account.workspaceName} to add you to a project. It appears here as soon as they do.
-        </p>
+    return (
+      <div className="flex h-full flex-col">
+        {state.account && state.account.localEntries > 0 && (
+          <div className="p-3 pb-0">
+            <LocalHistoryBanner state={state} />
+          </div>
+        )}
+        {state.account && state.account.role === 'member' ? (
+          <div className="flex flex-1 flex-col items-center justify-center gap-3 p-6 text-center">
+            <p className="font-display text-xl font-semibold">No projects assigned yet</p>
+            <p className="max-w-[260px] text-[13px] leading-relaxed text-ink-2">
+              Ask the owner of {state.account.workspaceName} to add you to a project. It appears here as soon as they do.
+            </p>
+          </div>
+        ) : (
+          <div className="flex-1">
+            <NoProjects />
+          </div>
+        )}
       </div>
-    ) : (
-      <NoProjects />
     )
 
   const start = () => project && store.start({ projectId, taskName: task })

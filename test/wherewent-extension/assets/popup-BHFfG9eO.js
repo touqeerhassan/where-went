@@ -1,6 +1,6 @@
-import { _ as p, a as IconButton, c as ProjectDot, d as cx, f as projectColorVar, g as r$3, i as Eyebrow, m as useWherewent, n as mount, p as require_jsx_runtime, r as Button, t as dashboardUrl, u as Wordmark, v as require_react, y as __toESM } from "./mount-Djg7AZTG.js";
-import { a as useNow, l as a$2, n as Onboarding, o as e$6, s as e$5 } from "./Onboarding-D3Gyrey8.js";
-import { t as a$3 } from "./Play.es-MMDGo-Ti.js";
+import { _ as p, a as IconButton, c as ProjectDot, d as cx, f as projectColorVar, g as r$3, i as Eyebrow, m as useWherewent, n as mount, p as require_jsx_runtime, r as Button, t as dashboardUrl, u as Wordmark, v as require_react, y as __toESM } from "./mount-Beov-z5-.js";
+import { a as useNow, l as a$2, n as Onboarding, o as e$6, s as e$5 } from "./Onboarding-BldZ6kOA.js";
+import { t as a$3 } from "./Play.es-DJqoqJzZ.js";
 import { $ as totalIn, B as formatClock, G as formatTime, J as startOfDay, L as entriesWithLive, M as PROJECT_COLORS, N as DAY, R as findProject, U as formatDuration, W as formatThreshold, X as timerElapsed, et as totalsByProject, j as webAppLink, q as recentPairs, z as findTask } from "./storage-BW67rsAw.js";
 // node_modules/@phosphor-icons/react/dist/defs/ArrowClockwise.es.js
 var import_react = /* @__PURE__ */ __toESM(require_react(), 1);
@@ -497,24 +497,29 @@ function IdleView({ state }) {
 	(0, import_react.useEffect)(() => {
 		if (!project && active[0]) setProjectId(active[0].id);
 	}, [project, active]);
-	if (active.length === 0) return state.account && state.account.role === "member" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "flex h-full flex-col items-center justify-center gap-3 p-6 text-center",
-		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LocalHistoryBanner, { state }),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+	if (active.length === 0) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "flex h-full flex-col",
+		children: [state.account && state.account.localEntries > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			className: "p-3 pb-0",
+			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LocalHistoryBanner, { state })
+		}), state.account && state.account.role === "member" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "flex flex-1 flex-col items-center justify-center gap-3 p-6 text-center",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 				className: "font-display text-xl font-semibold",
 				children: "No projects assigned yet"
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
 				className: "max-w-[260px] text-[13px] leading-relaxed text-ink-2",
 				children: [
 					"Ask the owner of ",
 					state.account.workspaceName,
 					" to add you to a project. It appears here as soon as they do."
 				]
-			})
-		]
-	}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NoProjects, {});
+			})]
+		}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			className: "flex-1",
+			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NoProjects, {})
+		})]
+	});
 	const start = () => project && store.start({
 		projectId,
 		taskName: task
@@ -1083,4 +1088,4 @@ mount(() => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Popup, {
 	onOpenDashboard: () => void openTab(dashboardUrl())
 }));
 
-//# sourceMappingURL=popup-Cc9x6F8N.js.map
+//# sourceMappingURL=popup-BHFfG9eO.js.map

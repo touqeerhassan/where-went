@@ -265,6 +265,18 @@ describe('tracking now', () => {
   })
 })
 
+describe('function privileges', () => {
+  it('anon can only preview invites; admin RPCs and helpers are not callable', async () => {
+    const [{ t }] = await db.as<{ t: string }>(owner, 'select create_invite($1) as t', [ws])
+    expect(await db.as(null, 'select workspace_name from invite_preview($1)', [t])).toHaveLength(1)
+    for (const q of ['select is_member($1)', 'select create_invite($1)', 'select remove_member($1, $1)']) {
+      await expect(db.as(null, q, [ws])).rejects.toThrow(/permission denied/)
+    }
+    await expect(db.as(null, 'select create_extension_code()')).rejects.toThrow(/permission denied/)
+    await expect(db.as(member, 'select handle_new_user()')).rejects.toThrow(/permission denied/)
+  })
+})
+
 describe('extension sign-in codes', () => {
   it('a code is single-use, short-lived and only the service role can spend it', async () => {
     const [{ c }] = await db.as<{ c: string }>(member, 'select create_extension_code() as c')
