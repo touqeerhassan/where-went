@@ -42,8 +42,8 @@ npx supabase functions deploy extension-login --no-verify-jwt
 2. Under Authorized redirect URIs, add `https://<ref>.supabase.co/auth/v1/callback`.
 3. In Supabase, open Authentication → Sign In / Providers → Google, turn it on and paste the client ID and secret.
 4. In Supabase, open Authentication → URL Configuration:
-   - **Site URL:** `https://app.wherewent.app` (or `http://localhost:5174` while developing).
-   - **Redirect URLs:** `http://localhost:5174/**` and `https://app.wherewent.app/**`.
+   - **Site URL:** `https://app.wherewent.site` (or `http://localhost:5174` while developing).
+   - **Redirect URLs:** `http://localhost:5174/**` and `https://app.wherewent.site/**`.
 5. The OAuth consent screen only asks for name, email and profile picture, so Google needs no app verification. To show the Wherewent name and logo on the consent screen, submit brand verification, which takes a few days.
 
 No email provider is needed. Google confirms the address, invites are links, and the extension's session is minted server-side without sending an email.
@@ -56,14 +56,14 @@ No email provider is needed. Google confirms the address, invites are links, and
 |---|---|
 | `npm run build:cloud` | The extension with Account → Sign in, written to `dist/` |
 | `npm run dev:web` | The web app at http://localhost:5174 |
-| `npm run build:web` | The web app for hosting, written to `dist-web/` (needs a single-page-app fallback; `_redirects` is included) |
+| `npm run build:web` | The web app against the test settings, written to `dist-web/` |
+| `npm run build:web:prod` | The production web app (`.env.prod`), as Cloudflare Pages builds it. See [deploy.md](deploy.md) |
+| `npm run build:prod` | The extension pointing at `https://app.wherewent.site` |
 | `npm run e2e:cloud` | The live end-to-end test (see below) |
 
-Everything in `.env.cloud` is public by design. The publishable key only grants what row-level security allows. Before shipping:
+Everything in `.env.cloud` and `.env.prod` is public by design. The publishable key only grants what row-level security allows. `.env.prod` already points at `https://app.wherewent.site` and turns password login off.
 
-- Point `VITE_WEB_APP_URL` at the deployed web app.
-- Set `VITE_ENABLE_PASSWORD_LOGIN=false`.
-- In Supabase, under Authentication → Sign In / Providers → Email, turn off **Allow new users to sign up**. The web app is Google-only, and leaving email sign-ups on lets anyone create accounts through the API.
+**Do not** turn off Supabase's **Allow new users to sign up**. That switch is global, so it blocks new Google users too. Leave the Email provider on as well: the extension's sign-in handoff mints its session through a one-time email-type token. It never sends an email, but it may need the provider enabled. With **Confirm email** on (the current setting), an account made through the API is unusable until someone clicks a confirmation link sent to a real inbox. Milestone 4 closes this off fully, with a before-user-created hook that only accepts Google sign-ups.
 
 `VITE_EXTENSION_KEY` in `.env` pins the development extension ID to `ndapdlfpehlggnbcfcoljpingdmeageb`, so the web app knows which extension to talk to. It is a public key, not a secret. After the first Chrome Web Store upload, add the store's ID to `VITE_EXTENSION_IDS`.
 

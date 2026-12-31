@@ -8,7 +8,7 @@ export interface CloudConfig {
   supabaseUrl: string
   /** The project's public anon key (safe to ship; RLS protects the data). */
   anonKey: string
-  /** https://app.wherewent.app, the web app that hosts sign-in, team and reports. */
+  /** https://app.wherewent.site, the web app that hosts sign-in, team and reports. */
   webAppUrl: string
 }
 
