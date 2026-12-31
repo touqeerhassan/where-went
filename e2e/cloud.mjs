@@ -147,12 +147,14 @@ console.log('\n# Upload local history')
 const popup2 = await ctx.newPage()
 await popup2.setViewportSize({ width: 380, height: 560 })
 await popup2.goto(ext('popup.html'))
+const before = new Set((await asOwner(`time_entries?select=id&user_id=eq.${owner.id}`)).map((r) => r.id))
 await popup2.getByRole('button', { name: 'Upload' }).click()
 const uploaded = await waitFor(async () => {
-  const rows = await asOwner(`time_entries?select=id,project_id,projects(name)&workspace_id=eq.${ownerWs}&deleted_at=is.null`)
-  return rows.length >= 1 ? rows : null
+  const rows = await asOwner(`time_entries?select=id,source,projects(name)&user_id=eq.${owner.id}&deleted_at=is.null`)
+  const fresh = rows.filter((r) => !before.has(r.id))
+  return fresh.length ? fresh : null
 }, 'uploaded entry on the server')
-check(uploaded.some((r) => r.projects?.name === 'Halden Coffee Shopify'), 'local project and entry now in the workspace')
+check(uploaded.length === 1 && uploaded[0].projects?.name === 'Halden Coffee Shopify' && uploaded[0].source === 'manual', 'local project and entry now in the workspace')
 
 // ---- 4. Track: start, real idle, return, resume, stop
 console.log('\n# Track through idle and return')
@@ -182,7 +184,7 @@ await waitFor(async () => (await storage()).active, 'resumed')
 await sleep(5000)
 await send({ cmd: 'stop' })
 const server = await waitFor(async () => {
-  const rows = await asOwner(`time_entries?select=id,ended_by,tasks(name)&user_id=eq.${owner.id}&deleted_at=is.null&order=started_at`)
+  const rows = (await asOwner(`time_entries?select=id,ended_by,tasks(name)&user_id=eq.${owner.id}&deleted_at=is.null&order=started_at`)).filter((r) => !before.has(r.id))
   return rows.length >= 3 ? rows : null
 }, 'timer entries on server')
 check(server.some((r) => r.ended_by === 'idle' && r.tasks?.name === 'Checkout fixes'), 'idle-stopped entry synced with its task')

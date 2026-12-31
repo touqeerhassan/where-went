@@ -96,6 +96,28 @@ E2E_PASSWORD='...' npm run e2e:cloud
 
 It covers local use, sign-in through the web app, the code handoff, uploading local history, a real idle stop and return, sync of entries, tasks, away periods and the active timer, the web app updating live, sign-out restoring local data, and a member who joins by invite and sees only the assigned project. Delete the two users afterwards; their workspaces and data go with them.
 
+## Milestone 2: teams
+
+The web app gains three pages, and the extension can switch workspaces:
+
+| Page | What it does |
+|---|---|
+| `/join/<token>` | The page an invite link opens. It works before sign-in: it shows who invited you, the team and role, and what the owner will see. Then Continue with Google → Join. If the extension is installed and signed in to the same account, it switches to the team; otherwise it offers to connect it. |
+| `/team` | **Tracking now** (live), members with role, projects, this week's hours and last active. Owners and admins can change roles (member ↔ admin), remove people, make invite links (role, expiry, use limit, preset projects) and revoke open links. The owner can rename the workspace. Members see a short note instead of the controls. |
+| `/projects` | Create, rename, recolour and archive projects. Tick who works on each one; members only ever see ticked projects. Add and archive tasks. Members see the projects they're assigned to, read-only. |
+
+- **Extension switching:** Account view → "Track in" lists your workspaces. Switching stops a running timer in the old workspace first. A member who is removed falls back to their own workspace on the next sync.
+- **Faster sync:** the extension now refreshes from the server every time the popup opens (debounced to 3 seconds), so a project assigned in the web app shows up right away.
+- **Migration:** `20261231000004_team_totals.sql` adds `member_totals` and `project_totals`, which are `SECURITY INVOKER`, so row-level security limits a member to their own row. It is already applied to the live project.
+
+### Live test
+
+```bash
+npm run build:cloud && E2E_PASSWORD='...' npm run e2e:teams
+```
+
+The test runs in two browsers: the owner in the web app, and the member with the extension. It goes through the real UI: rename the workspace, create projects and a task, invite by link, join from the link, connect, "No projects assigned yet", assign one project, the member sees only that project, Tracking now updates live, week totals, switching workspace, revoking the link, and removing the member. It resets itself at the start by removing the member through the normal owner action, so it can run again on the same test accounts.
+
 ## Security notes for review
 
 - Every rule is in Postgres. Helpers are `SECURITY DEFINER` with an empty `search_path`, and column-level grants stop people changing their email, their plan, or moving rows between workspaces.

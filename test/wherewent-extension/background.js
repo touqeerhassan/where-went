@@ -905,6 +905,47 @@ function createCloud(config, area, getController, now = Date.now) {
 			skipped
 		};
 	}
+	/**
+	* Move the extension to another workspace the user belongs to. A running
+	* timer is stopped (and synced) in the old one first; the local cache is
+	* then rebuilt from the new workspace.
+	*/
+	async function switchWorkspace(workspaceId, expectedUserId) {
+		const session = await loadSession();
+		const s0 = await currentState();
+		if (!session || !s0.account) throw new Error("Not signed in");
+		if (expectedUserId && expectedUserId !== s0.account.userId) throw new Error("The extension is signed in to a different account");
+		if (s0.account.workspaceId === workspaceId) return;
+		const rows = await api.select("memberships", `select=role,workspace_id,workspaces(name)&user_id=eq.${session.user.id}&status=eq.active&order=joined_at.desc`);
+		const target = rows.find((r) => r.workspace_id === workspaceId);
+		if (!target) throw new Error("You are not a member of that workspace");
+		await getController().mutate((s, t) => s.active ? stop(s, t).state : s, { sync: true });
+		await flushSoon();
+		await getController().mutate((s) => s.account ? {
+			...s,
+			account: {
+				...s.account,
+				workspaceId,
+				workspaceName: target.workspaces?.name ?? "Workspace",
+				role: target.role,
+				workspaces: rows.map((r) => ({
+					id: r.workspace_id,
+					name: r.workspaces?.name ?? "Workspace",
+					role: r.role
+				}))
+			},
+			projects: [],
+			tasks: [],
+			entries: [],
+			away: [],
+			active: null,
+			paused: null,
+			pendingResume: null,
+			autoResumed: null
+		} : s);
+		await area.remove([K.lastPull]);
+		await pullNow();
+	}
 	async function signOut() {
 		await flushNow().catch(() => void 0);
 		await api.signOut();
@@ -961,6 +1002,7 @@ function createCloud(config, area, getController, now = Date.now) {
 	return {
 		hooks: { afterCommit },
 		signInWithCode,
+		switchWorkspace,
 		decideLocal,
 		signOut,
 		flushSoon,
@@ -976,7 +1018,7 @@ function createCloud(config, area, getController, now = Date.now) {
 		async onPageOpen() {
 			if (!await loadSession()) return;
 			const last = (await area.get([K.lastPull]))[K.lastPull] ?? 0;
-			if (now() - last > 3e4) await pullNow();
+			if (now() - last > 3e3) await pullNow();
 			await flushSoon();
 		}
 	};
@@ -1162,7 +1204,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 			return false;
 		}
 		const a = msg.wwCloud;
-		(a.action === "signOut" ? cloud.signOut() : a.action === "upload" ? cloud.decideLocal("upload") : a.action === "keepLocal" ? cloud.decideLocal("keep") : cloud.pullNow()).then((result) => sendResponse({
+		(a.action === "signOut" ? cloud.signOut() : a.action === "upload" ? cloud.decideLocal("upload") : a.action === "keepLocal" ? cloud.decideLocal("keep") : a.action === "switchWorkspace" ? cloud.switchWorkspace(a.workspaceId ?? "") : cloud.pullNow()).then((result) => sendResponse({
 			ok: true,
 			result
 		}), (err) => sendResponse({
@@ -1202,6 +1244,13 @@ chrome.runtime.onMessageExternal?.addListener((message, sender, sendResponse) =>
 			version: chrome.runtime.getManifest().version
 		});
 		return false;
+	}
+	if (msg?.type === "wherewent:switch" && typeof msg.workspaceId === "string" && typeof msg.userId === "string") {
+		cloud.switchWorkspace(msg.workspaceId, msg.userId).then(() => sendResponse({ ok: true }), (err) => sendResponse({
+			ok: false,
+			error: err instanceof Error ? err.message : String(err)
+		}));
+		return true;
 	}
 	if (msg?.type !== "wherewent:connect" || typeof msg.code !== "string" || !/^[0-9a-f]{64}$/.test(msg.code)) return false;
 	cloud.signInWithCode(msg.code).then(() => sendResponse({ ok: true }), (err) => sendResponse({

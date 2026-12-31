@@ -56,6 +56,7 @@ export interface WherewentStore {
     signOut(): Promise<void>
     decideLocal(choice: 'upload' | 'keep'): Promise<void>
     syncNow(): Promise<void>
+    switchWorkspace(workspaceId: string): Promise<void>
   }
 }
 

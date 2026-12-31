@@ -11732,8 +11732,11 @@ function exportData(s, format, now) {
 	return format === "csv" ? toCSV(s) : toJSON(s, now);
 }
 // src/ext/chromeStore.ts
-async function cloudAction(action) {
-	const reply = await chrome.runtime.sendMessage({ wwCloud: { action } });
+async function cloudAction(action, workspaceId) {
+	const reply = await chrome.runtime.sendMessage({ wwCloud: {
+		action,
+		workspaceId
+	} });
 	if (!reply?.ok) throw new Error(reply?.error ?? "No response from the Wherewent background worker");
 }
 async function send(command) {
@@ -11828,7 +11831,8 @@ async function createChromeStore() {
 		cloud: cloudEnabled ? {
 			signOut: () => cloudAction("signOut"),
 			decideLocal: (choice) => cloudAction(choice === "upload" ? "upload" : "keepLocal"),
-			syncNow: () => cloudAction("syncNow")
+			syncNow: () => cloudAction("syncNow"),
+			switchWorkspace: (id) => cloudAction("switchWorkspace", id)
 		} : void 0
 	};
 }
@@ -11856,4 +11860,4 @@ async function mount(render) {
 var dashboardUrl = () => chrome.runtime.getURL("dashboard.html");
 export { p as _, IconButton as a, ProjectDot as c, cx as d, projectColorVar as f, r$1 as g, r as h, Eyebrow as i, Segmented as l, useWherewent as m, mount as n, Kbd as o, require_jsx_runtime as p, Button as r, LogoMark as s, dashboardUrl as t, Wordmark as u, require_react as v, __toESM as y };
 
-//# sourceMappingURL=mount-Beov-z5-.js.map
+//# sourceMappingURL=mount-sPJYVTD1.js.map

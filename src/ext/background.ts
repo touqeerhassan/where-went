@@ -189,7 +189,15 @@ chrome.runtime.onMessage.addListener((message: unknown, sender, sendResponse) =>
     }
     const a = msg.wwCloud
     const job: Promise<unknown> =
-      a.action === 'signOut' ? cloud.signOut() : a.action === 'upload' ? cloud.decideLocal('upload') : a.action === 'keepLocal' ? cloud.decideLocal('keep') : cloud.pullNow()
+      a.action === 'signOut'
+        ? cloud.signOut()
+        : a.action === 'upload'
+          ? cloud.decideLocal('upload')
+          : a.action === 'keepLocal'
+            ? cloud.decideLocal('keep')
+            : a.action === 'switchWorkspace'
+              ? cloud.switchWorkspace(a.workspaceId ?? '')
+              : cloud.pullNow()
     job.then(
       (result) => sendResponse({ ok: true, result }),
       (err: unknown) => sendResponse({ ok: false, error: err instanceof Error ? err.message : String(err) }),
@@ -217,7 +225,7 @@ chrome.runtime.onMessage.addListener((message: unknown, sender, sendResponse) =>
   return false
 })
 
-type CloudAction = { action: 'signOut' | 'upload' | 'keepLocal' | 'syncNow' }
+type CloudAction = { action: 'signOut' | 'upload' | 'keepLocal' | 'syncNow' | 'switchWorkspace'; workspaceId?: string }
 
 // The web app (and only the web app) hands over a single-use sign-in code.
 // externally_connectable in the manifest already limits who can call this;
@@ -226,10 +234,18 @@ chrome.runtime.onMessageExternal?.addListener((message: unknown, sender, sendRes
   if (!cloud || !cloudConfig) return false
   const origin = sender.origin ?? (sender.url ? new URL(sender.url).origin : '')
   if (origin !== new URL(cloudConfig.webAppUrl).origin) return false
-  const msg = message as { type?: string; code?: string }
+  const msg = message as { type?: string; code?: string; workspaceId?: string; userId?: string }
   if (msg?.type === 'wherewent:ping') {
     sendResponse({ ok: true, version: chrome.runtime.getManifest().version })
     return false
+  }
+  // After joining a team in the web app: track there. Only for the same account.
+  if (msg?.type === 'wherewent:switch' && typeof msg.workspaceId === 'string' && typeof msg.userId === 'string') {
+    cloud.switchWorkspace(msg.workspaceId, msg.userId).then(
+      () => sendResponse({ ok: true }),
+      (err: unknown) => sendResponse({ ok: false, error: err instanceof Error ? err.message : String(err) }),
+    )
+    return true
   }
   if (msg?.type !== 'wherewent:connect' || typeof msg.code !== 'string' || !/^[0-9a-f]{64}$/.test(msg.code)) return false
   cloud.signInWithCode(msg.code).then(
