@@ -8,6 +8,10 @@ The repo also contains the design prototype and the landing page (see the end of
 
 A pre-built copy is committed at [`test/wherewent-extension/`](./test/wherewent-extension). In Chrome, open `chrome://extensions`, turn on Developer mode, click **Load unpacked** and pick that folder. It is a developer build with a 15-second idle option for fast testing. Steps are in [test/README.md](./test/README.md).
 
+## Wherewent Teams (in progress)
+
+Optional sign-in, cloud sync and a web app for teams are being built in milestones. See [docs/teams-setup.md](./docs/teams-setup.md). Builds without cloud settings in `.env` stay local-only, exactly as described below.
+
 ## Build
 
 You need Node 20 or newer.

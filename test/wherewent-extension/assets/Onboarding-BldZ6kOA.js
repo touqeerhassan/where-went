@@ -1,5 +1,5 @@
-import { _ as p, a as IconButton, c as ProjectDot, d as cx, g as r, h as r$1, m as useWherewent, p as require_jsx_runtime, r as Button, s as LogoMark, v as require_react, y as __toESM } from "./mount-CMdTbQJ_.js";
-import { V as formatThreshold, k as PROJECT_COLORS } from "./storage-D-eC6S2Q.js";
+import { _ as p, a as IconButton, c as ProjectDot, d as cx, g as r, h as r$1, m as useWherewent, p as require_jsx_runtime, r as Button, s as LogoMark, v as require_react, y as __toESM } from "./mount-Beov-z5-.js";
+import { M as PROJECT_COLORS, W as formatThreshold } from "./storage-BW67rsAw.js";
 // node_modules/@phosphor-icons/react/dist/defs/ChartBar.es.js
 var import_react = /* @__PURE__ */ __toESM(require_react(), 1);
 var e$5 = /* @__PURE__ */ new Map([
@@ -149,7 +149,7 @@ var MAX_AWAY_OPTIONS_MIN = [
 // src/extension/Onboarding.tsx
 var import_jsx_runtime = require_jsx_runtime();
 /** First run, three steps, all inside the 380 x 560 popup. */
-function Onboarding() {
+function Onboarding({ onSignIn } = {}) {
 	const [, store] = useWherewent();
 	const [step, setStep] = (0, import_react.useState)(0);
 	const [drafts, setDrafts] = (0, import_react.useState)([
@@ -256,6 +256,19 @@ function Onboarding() {
 									icon: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(e$3, { size: 18 }),
 									title: "Stays in this browser",
 									children: "No account, no sync, no analytics. Export whenever you like."
+								})
+							]
+						}),
+						onSignIn && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+							className: "mt-6 text-[13px] text-ink-2",
+							children: [
+								"Joining a team, or already have an account?",
+								" ",
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: onSignIn,
+									className: "font-medium text-primary-ink underline underline-offset-2",
+									children: "Sign in instead"
 								})
 							]
 						})
@@ -449,4 +462,4 @@ function ChoiceCard({ name, checked, onChange, title, badge, children }) {
 }
 export { useNow as a, e$3 as c, idleThresholdOptions as i, a as l, Onboarding as n, e as o, MAX_AWAY_OPTIONS_MIN as r, e$1 as s, ChoiceCard as t };
 
-//# sourceMappingURL=Onboarding-BzSH7iQW.js.map
+//# sourceMappingURL=Onboarding-BldZ6kOA.js.map

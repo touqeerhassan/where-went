@@ -12,6 +12,12 @@ import type { State } from '../types'
 import type { Command } from '../core/controller'
 import { STATE_KEYS, stateFromRecord } from '../core/storage'
 import { exportData } from '../core/export'
+import { cloudEnabled } from '../cloud/config'
+
+async function cloudAction(action: 'signOut' | 'upload' | 'keepLocal' | 'syncNow'): Promise<void> {
+  const reply = (await chrome.runtime.sendMessage({ wwCloud: { action } })) as Reply | undefined
+  if (!reply?.ok) throw new Error(reply?.error ?? 'No response from the Wherewent background worker')
+}
 
 export interface Reply {
   ok: boolean
@@ -72,5 +78,12 @@ export async function createChromeStore(): Promise<WherewentStore> {
     updateSettings: (patch) => v({ cmd: 'updateSettings', patch }),
     completeOnboarding: (input) => v({ cmd: 'completeOnboarding', input }),
     exportData: (format) => Promise.resolve(exportData(state, format, Date.now())),
+    cloud: cloudEnabled
+      ? {
+          signOut: () => cloudAction('signOut'),
+          decideLocal: (choice) => cloudAction(choice === 'upload' ? 'upload' : 'keepLocal'),
+          syncNow: () => cloudAction('syncNow'),
+        }
+      : undefined,
   }
 }

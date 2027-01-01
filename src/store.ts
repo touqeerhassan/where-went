@@ -50,6 +50,13 @@ export interface WherewentStore {
 
   /** Serialise everything to a downloadable string. Never leaves the device. */
   exportData(format: ExportFormat): Promise<string>
+
+  /** Cloud mode actions. Absent in local-only builds, the prototype and the landing page. */
+  cloud?: {
+    signOut(): Promise<void>
+    decideLocal(choice: 'upload' | 'keep'): Promise<void>
+    syncNow(): Promise<void>
+  }
 }
 
 const StoreContext = createContext<WherewentStore | null>(null)

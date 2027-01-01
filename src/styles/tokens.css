@@ -7,6 +7,7 @@
 @import 'tailwindcss';
 /* Scan all of src/ regardless of which Vite root is building (landing uses src/landing). */
 @source '..';
+@source '../../web';
 @import '@fontsource-variable/inter/index.css';
 @import '@fontsource-variable/newsreader/index.css';
 

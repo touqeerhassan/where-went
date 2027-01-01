@@ -3,7 +3,7 @@
  * generated relative to "now" so today always has data.
  */
 import type { AwayPeriod, Entry, EntryEnd, Project, State, Task } from '../types'
-import { DEFAULT_SETTINGS } from '../types'
+import { DEFAULT_SETTINGS, IDLE_SYNC } from '../types'
 import { HOUR, MIN, addDays, startOfDay } from '../lib/time'
 
 function rng(seed: number) {
@@ -129,5 +129,7 @@ export function seedState(now: number, opts: { todayUntil?: number } = {}): Stat
     pendingResume: null,
     autoResumed: null,
     lastSeen: now,
+    account: null,
+    sync: { ...IDLE_SYNC },
   }
 }

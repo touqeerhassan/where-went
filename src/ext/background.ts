@@ -8,6 +8,8 @@ import { createController, type Command, type IdleState, type Platform, type Pro
 import { HEARTBEAT_MINUTES } from '../core/engine'
 import { findProject, findTask, formatDuration, formatTime } from '../lib/time'
 import type { State } from '../types'
+import { cloudConfig } from '../cloud/config'
+import { createCloud } from './cloud'
 
 const ASK_ID = 'ww-ask'
 const AUTO_ID = 'ww-auto'
@@ -126,7 +128,9 @@ const platform: Platform = {
   },
 }
 
-const controller = createController({ area: chrome.storage.local, platform })
+// Cloud mode exists only in builds with cloud config, and only acts once signed in.
+const cloud = cloudConfig ? createCloud(cloudConfig, chrome.storage.local, () => controller) : null
+const controller = createController({ area: chrome.storage.local, platform, cloud: cloud?.hooks })
 
 async function ensureAlarms() {
   if (!(await chrome.alarms.get('heartbeat'))) chrome.alarms.create('heartbeat', { periodInMinutes: HEARTBEAT_MINUTES, delayInMinutes: HEARTBEAT_MINUTES })
@@ -150,7 +154,7 @@ chrome.idle.onStateChanged.addListener((state) => {
 })
 
 chrome.alarms.onAlarm.addListener((alarm) => {
-  if (alarm.name === 'heartbeat') void controller.onHeartbeat()
+  if (alarm.name === 'heartbeat') void controller.onHeartbeat().then(() => cloud?.tick())
   else if (alarm.name === 'prune') void controller.onPruneAlarm()
 })
 
@@ -177,7 +181,22 @@ chrome.windows.onRemoved.addListener((windowId) => {
 chrome.runtime.onMessage.addListener((message: unknown, sender, sendResponse) => {
   // Only our own extension pages talk to the worker (no externally_connectable).
   if (sender.id !== chrome.runtime.id || typeof message !== 'object' || message === null) return false
-  const msg = message as { ww?: Command; wwDebug?: { idle?: IdleState; heartbeat?: boolean; startup?: boolean } }
+  const msg = message as { ww?: Command; wwCloud?: CloudAction; wwDebug?: { idle?: IdleState; heartbeat?: boolean; startup?: boolean } }
+  if (msg.wwCloud) {
+    if (!cloud) {
+      sendResponse({ ok: false, error: 'This build has no cloud configuration' })
+      return false
+    }
+    const a = msg.wwCloud
+    const job: Promise<unknown> =
+      a.action === 'signOut' ? cloud.signOut() : a.action === 'upload' ? cloud.decideLocal('upload') : a.action === 'keepLocal' ? cloud.decideLocal('keep') : cloud.pullNow()
+    job.then(
+      (result) => sendResponse({ ok: true, result }),
+      (err: unknown) => sendResponse({ ok: false, error: err instanceof Error ? err.message : String(err) }),
+    )
+    return true
+  }
+  if (msg.ww?.cmd === 'sync' && cloud) void cloud.onPageOpen()
   if (msg.ww) {
     controller.onCommand(msg.ww).then(
       (result) => sendResponse({ ok: true, result }),
@@ -196,4 +215,26 @@ chrome.runtime.onMessage.addListener((message: unknown, sender, sendResponse) =>
     return true
   }
   return false
+})
+
+type CloudAction = { action: 'signOut' | 'upload' | 'keepLocal' | 'syncNow' }
+
+// The web app (and only the web app) hands over a single-use sign-in code.
+// externally_connectable in the manifest already limits who can call this;
+// the origin is checked again here.
+chrome.runtime.onMessageExternal?.addListener((message: unknown, sender, sendResponse) => {
+  if (!cloud || !cloudConfig) return false
+  const origin = sender.origin ?? (sender.url ? new URL(sender.url).origin : '')
+  if (origin !== new URL(cloudConfig.webAppUrl).origin) return false
+  const msg = message as { type?: string; code?: string }
+  if (msg?.type === 'wherewent:ping') {
+    sendResponse({ ok: true, version: chrome.runtime.getManifest().version })
+    return false
+  }
+  if (msg?.type !== 'wherewent:connect' || typeof msg.code !== 'string' || !/^[0-9a-f]{64}$/.test(msg.code)) return false
+  cloud.signInWithCode(msg.code).then(
+    () => sendResponse({ ok: true }),
+    (err: unknown) => sendResponse({ ok: false, error: err instanceof Error ? err.message : String(err) }),
+  )
+  return true
 })

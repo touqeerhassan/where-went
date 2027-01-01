@@ -9,7 +9,7 @@ import { idleThresholdOptions } from './options'
 type Draft = { key: number; name: string; color: ProjectColor }
 
 /** First run, three steps, all inside the 380 x 560 popup. */
-export function Onboarding() {
+export function Onboarding({ onSignIn }: { onSignIn?: () => void } = {}) {
   const [, store] = useWherewent()
   const [step, setStep] = useState(0)
   const [drafts, setDrafts] = useState<Draft[]>([
@@ -78,6 +78,14 @@ export function Onboarding() {
                 No account, no sync, no analytics. Export whenever you like.
               </Point>
             </ul>
+            {onSignIn && (
+              <p className="mt-6 text-[13px] text-ink-2">
+                Joining a team, or already have an account?{' '}
+                <button type="button" onClick={onSignIn} className="font-medium text-primary-ink underline underline-offset-2">
+                  Sign in instead
+                </button>
+              </p>
+            )}
           </>
         )}
 

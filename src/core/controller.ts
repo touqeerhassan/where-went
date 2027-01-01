@@ -50,13 +50,23 @@ export type Command =
 
 type Outcome = Step & { result?: unknown }
 
+/**
+ * Cloud mode hook: called after every committed change (except ones the sync
+ * layer makes itself), with the state before and after, so changes can be
+ * queued for the server. Absent in local mode and in tests that don't need it.
+ */
+export interface CloudHooks {
+  afterCommit(prev: State, next: State): Promise<void>
+}
+
 export interface ControllerDeps {
   area: KeyValueArea
   platform: Platform
   now?: () => number
+  cloud?: CloudHooks
 }
 
-export function createController({ area, platform, now = Date.now }: ControllerDeps) {
+export function createController({ area, platform, now = Date.now, cloud }: ControllerDeps) {
   let chain: Promise<unknown> = Promise.resolve()
 
   async function perform(effects: Effect[], state: State) {
@@ -70,7 +80,7 @@ export function createController({ area, platform, now = Date.now }: ControllerD
   }
 
   /** Serialise: load, apply, persist diff, then side effects. */
-  function run<T = unknown>(fn: (s: State, t: number) => Outcome, opts: { checkReturn?: boolean } = {}): Promise<T> {
+  function run<T = unknown>(fn: (s: State, t: number) => Outcome, opts: { checkReturn?: boolean; sync?: boolean } = {}): Promise<T> {
     const job = chain.then(async () => {
       const prev = await loadState(area)
       const t = now()
@@ -91,6 +101,7 @@ export function createController({ area, platform, now = Date.now }: ControllerD
 
       const diff = diffRecord(prev, state)
       if (Object.keys(diff).length) await area.set(diff)
+      if (cloud && opts.sync !== false && state.account) await cloud.afterCommit(prev, state)
       await perform(effects, state)
       await platform.syncBadge(state)
       return out.result as T
@@ -191,6 +202,13 @@ export function createController({ area, platform, now = Date.now }: ControllerD
     },
     async onNotificationClicked(kind: 'ask' | 'auto') {
       return platform.openPrompt(kind === 'ask' ? 'return' : 'switch')
+    },
+    /**
+     * Apply a state change from outside the engine (the sync layer, sign-in),
+     * serialised with everything else. `sync: false` keeps it out of the outbox.
+     */
+    mutate(fn: (s: State, t: number) => State, opts: { sync?: boolean } = {}) {
+      return run((s, t) => ({ state: fn(s, t), effects: [] }), { checkReturn: false, sync: opts.sync ?? false })
     },
     /** For tests: wait until queued work has finished. */
     idle: () => chain,

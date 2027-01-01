@@ -150,11 +150,47 @@ var PROJECT_COLORS = [
 	"rose",
 	"slate"
 ];
+var IDLE_SYNC = {
+	pending: 0,
+	lastSyncedAt: null,
+	error: null,
+	offline: false
+};
 var DEFAULT_SETTINGS = {
 	idleThresholdSec: 120,
 	onReturn: "ask",
 	autoResumeMaxAwayMin: 120
 };
+// src/cloud/config.ts
+function read() {
+	const env = {
+		"BASE_URL": "./",
+		"DEV": false,
+		"MODE": "development",
+		"PROD": true,
+		"SSR": false,
+		"VITE_ENABLE_PASSWORD_LOGIN": "false",
+		"VITE_EXTENSION_IDS": "ndapdlfpehlggnbcfcoljpingdmeageb",
+		"VITE_EXTENSION_KEY": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAx6naOVeCQDaHPIWn1GiwE8TSsZKfHF/XD+d1MZ6mwQOt1G36EKJiawBVRfT1Pdla5nDS5RxP8FBjwXln3BA2YsNM/2kznqK9NNcPo6PlTAvJLuvR7TVXSiE4q50tWlWEjjtTbvnauMI2vdvAn65EyKjwQaBRlV0b9tiWipiEDThi7kYivlZ8p+J7m5KTW+x2qhiQZ4+8vcfxUthqyTeln9+k8p/wJdcUifGNXZhsKR5WRLeEB/AJLYamqO6YX0NLpFvU53nW+XXwu2SGYJLBpYtbbbw3M8aOY1qaboiWJVBuJVel+gITiAhKRjnAHhNU1ZABDqvPo/QLQ7o2jBzDVwIDAQAB",
+		"VITE_SITE_URL": "https://wherewent.example",
+		"VITE_SUPABASE_ANON_KEY": "",
+		"VITE_SUPABASE_URL": "",
+		"VITE_WEB_APP_URL": ""
+	};
+	const supabaseUrl = env.VITE_SUPABASE_URL?.replace(/\/$/, "");
+	const anonKey = env.VITE_SUPABASE_ANON_KEY;
+	const webAppUrl = env.VITE_WEB_APP_URL?.replace(/\/$/, "");
+	return supabaseUrl && anonKey && webAppUrl ? {
+		supabaseUrl,
+		anonKey,
+		webAppUrl
+	} : null;
+}
+var cloudConfig = read();
+var cloudEnabled = cloudConfig !== null;
+function webAppLink(path) {
+	return cloudConfig ? `${cloudConfig.webAppUrl}${path.startsWith("/") ? path : `/${path}`}` : null;
+}
 // src/core/engine.ts
 /**
 * Pure state transitions. No chrome.*, no timers, no clocks: every function
@@ -171,7 +207,8 @@ var DEFAULT_SETTINGS = {
 var MIN = 6e4;
 var DAY = 1440 * MIN;
 3 * MIN;
-var newId = (prefix) => `${prefix}_${crypto.randomUUID()}`;
+/** Plain UUIDs: the same ids work locally and as Postgres primary keys in cloud mode. */
+var newId = (_kind) => crypto.randomUUID();
 function emptyState() {
 	return {
 		onboarded: false,
@@ -184,7 +221,9 @@ function emptyState() {
 		paused: null,
 		pendingResume: null,
 		autoResumed: null,
-		lastSeen: null
+		lastSeen: null,
+		account: null,
+		sync: { ...IDLE_SYNC }
 	};
 }
 var clampThreshold = (sec) => Math.max(15, Math.round(Number.isFinite(sec) ? sec : DEFAULT_SETTINGS.idleThresholdSec));
@@ -501,6 +540,7 @@ function dismissAutoResumeNotice(s) {
 	}, [{ type: "clear-auto" }]);
 }
 function prune(s, now) {
+	if (s.account) return s;
 	const cutoff = now - 183 * DAY;
 	if (!s.entries.some((e) => e.end < cutoff) && !s.away.some((a) => a.end < cutoff)) return s;
 	return {
@@ -655,7 +695,9 @@ var STATE_KEYS = [
 	"paused",
 	"pendingResume",
 	"autoResumed",
-	"lastSeen"
+	"lastSeen",
+	"account",
+	"sync"
 ];
 function stateFromRecord(rec) {
 	const s = { ...emptyState() };
@@ -664,6 +706,10 @@ function stateFromRecord(rec) {
 	state.settings = {
 		...DEFAULT_SETTINGS,
 		...state.settings ?? {}
+	};
+	state.sync = {
+		...IDLE_SYNC,
+		...state.sync ?? {}
 	};
 	return state;
 }
@@ -676,6 +722,6 @@ function diffRecord(prev, next) {
 async function loadState(area) {
 	return stateFromRecord(await area.get([...STATE_KEYS]));
 }
-export { DAY$1 as A, formatDuration as B, stop as C, updateSettings as D, updateProject as E, findProject as F, startOfDay as G, formatTime as H, findTask as I, toDateInput as J, startOfWeek as K, formatClock as L, addDays as M, clippedDuration as N, updateTask as O, entriesWithLive as P, formatDay as R, startup as S, updateEntry as T, fromDateTimeInputs as U, formatThreshold as V, recentPairs as W, totalIn as X, toTimeInput as Y, totalsByProject as Z, reconcile as _, active as a, resume as b, addTask as c, dismissAutoResumeNotice as d, expiringSoon as f, prune as g, pause as h, stateFromRecord as i, HOUR as j, PROJECT_COLORS as k, completeOnboarding as l, idle as m, diffRecord as n, addEntry as o, heartbeat as p, timerElapsed as q, loadState as r, addProject as s, STATE_KEYS as t, deleteEntry as u, resolveReturn as v, switchTo as w, start as x, restoreEntry as y, formatDayLong as z };
+export { totalIn as $, cloudEnabled as A, formatClock as B, stop as C, updateSettings as D, updateProject as E, addDays as F, formatTime as G, formatDayLong as H, clippedDuration as I, startOfDay as J, fromDateTimeInputs as K, entriesWithLive as L, PROJECT_COLORS as M, DAY$1 as N, updateTask as O, HOUR as P, toTimeInput as Q, findProject as R, startup as S, updateEntry as T, formatDuration as U, formatDay as V, formatThreshold as W, timerElapsed as X, startOfWeek as Y, toDateInput as Z, reconcile as _, active as a, resume as b, addTask as c, dismissAutoResumeNotice as d, totalsByProject as et, expiringSoon as f, prune as g, pause as h, stateFromRecord as i, webAppLink as j, cloudConfig as k, completeOnboarding as l, idle as m, diffRecord as n, addEntry as o, heartbeat as p, recentPairs as q, loadState as r, addProject as s, STATE_KEYS as t, deleteEntry as u, resolveReturn as v, switchTo as w, start as x, restoreEntry as y, findTask as z };
 
-//# sourceMappingURL=storage-D-eC6S2Q.js.map
+//# sourceMappingURL=storage-BW67rsAw.js.map

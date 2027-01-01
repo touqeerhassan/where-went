@@ -1,6 +1,6 @@
-import { _ as p, a as IconButton, c as ProjectDot, d as cx, f as projectColorVar, l as Segmented, m as useWherewent, n as mount, p as require_jsx_runtime, r as Button, u as Wordmark, v as require_react, y as __toESM } from "./mount-CMdTbQJ_.js";
-import { a as useNow, c as e$13, i as idleThresholdOptions, l as a$3, o as e$12, r as MAX_AWAY_OPTIONS_MIN, s as e$11, t as ChoiceCard } from "./Onboarding-BzSH7iQW.js";
-import { A as DAY, B as formatDuration, F as findProject, G as startOfDay, H as formatTime, I as findTask, J as toDateInput, K as startOfWeek, L as formatClock, M as addDays, N as clippedDuration, P as entriesWithLive, R as formatDay, U as fromDateTimeInputs, X as totalIn, Y as toTimeInput, Z as totalsByProject, f as expiringSoon, j as HOUR, k as PROJECT_COLORS, q as timerElapsed, z as formatDayLong } from "./storage-D-eC6S2Q.js";
+import { _ as p, a as IconButton, c as ProjectDot, d as cx, f as projectColorVar, l as Segmented, m as useWherewent, n as mount, p as require_jsx_runtime, r as Button, u as Wordmark, v as require_react, y as __toESM } from "./mount-Beov-z5-.js";
+import { a as useNow, c as e$13, i as idleThresholdOptions, l as a$3, o as e$12, r as MAX_AWAY_OPTIONS_MIN, s as e$11, t as ChoiceCard } from "./Onboarding-BldZ6kOA.js";
+import { $ as totalIn, B as formatClock, F as addDays, G as formatTime, H as formatDayLong, I as clippedDuration, J as startOfDay, K as fromDateTimeInputs, L as entriesWithLive, M as PROJECT_COLORS, N as DAY, P as HOUR, Q as toTimeInput, R as findProject, U as formatDuration, V as formatDay, X as timerElapsed, Y as startOfWeek, Z as toDateInput, et as totalsByProject, f as expiringSoon, z as findTask } from "./storage-BW67rsAw.js";
 // node_modules/@phosphor-icons/react/dist/defs/Archive.es.js
 var import_react = /* @__PURE__ */ __toESM(require_react(), 1);
 var e$10 = /* @__PURE__ */ new Map([
@@ -1830,4 +1830,4 @@ mount(() => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Dashboard, {})
 }));
 
-//# sourceMappingURL=dashboard-DIdgrebF.js.map
+//# sourceMappingURL=dashboard-D2PdHo9P.js.map
