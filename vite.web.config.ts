@@ -3,10 +3,10 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { resolve } from 'node:path'
 
-// The web app (app.wherewent.app): sign-in, connecting the extension, and the
+// The web app (app.wherewent.site): sign-in, connecting the extension, and the
 // team pages. A static SPA that talks to Supabase directly.
 //   npm run dev:web     -> http://localhost:5174
-//   npm run build:web   -> dist-web/ (deploy to any static host with SPA fallback)
+//   npm run build:web:prod -> dist-web/, deployed by Cloudflare Pages (docs/deploy.md)
 export default defineConfig(({ mode }) => ({
   root: resolve(import.meta.dirname, 'web'),
   envDir: import.meta.dirname,
