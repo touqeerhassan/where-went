@@ -265,6 +265,28 @@ describe('tracking now', () => {
   })
 })
 
+describe('team totals', () => {
+  it('owners get everyone, members only themselves, outsiders nothing; partial entries are clipped', async () => {
+    await insertEntry(member, entry({ workspace_id: ws, user_id: member, project_id: pAssigned, started_at: '2026-12-01T09:00:00Z', ended_at: '2026-12-01T10:00:00Z' }))
+    await insertEntry(owner, entry({ workspace_id: ws, user_id: owner, project_id: pOther, started_at: '2026-11-30T23:30:00Z', ended_at: '2026-12-01T00:30:00Z' }))
+    const since = '2026-12-01T00:00:00Z'
+    const all = await db.as<{ user_id: string; tracked_seconds: string }>(owner, 'select * from member_totals($1, $2) order by tracked_seconds', [ws, since])
+    expect(all.map((r) => [r.user_id, Number(r.tracked_seconds)])).toEqual([
+      [owner, 1800],
+      [member, 3600],
+    ])
+    const mine = await db.as<{ user_id: string }>(member, 'select * from member_totals($1, $2)', [ws, since])
+    expect(mine.map((r) => r.user_id)).toEqual([member])
+    expect(await db.as(outsider, 'select * from member_totals($1, $2)', [ws, since])).toEqual([])
+    const projects = await db.as<{ project_id: string; tracked_seconds: string }>(admin, 'select * from project_totals($1, $2) order by tracked_seconds', [ws, since])
+    expect(projects.map((r) => [r.project_id, Number(r.tracked_seconds)])).toEqual([
+      [pOther, 1800],
+      [pAssigned, 3600],
+    ])
+    await expect(db.as(null, 'select * from member_totals($1, $2)', [ws, since])).rejects.toThrow(/permission denied/)
+  })
+})
+
 describe('function privileges', () => {
   it('anon can only preview invites; admin RPCs and helpers are not callable', async () => {
     const [{ t }] = await db.as<{ t: string }>(owner, 'select create_invite($1) as t', [ws])

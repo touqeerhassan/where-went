@@ -14,8 +14,8 @@ import { STATE_KEYS, stateFromRecord } from '../core/storage'
 import { exportData } from '../core/export'
 import { cloudEnabled } from '../cloud/config'
 
-async function cloudAction(action: 'signOut' | 'upload' | 'keepLocal' | 'syncNow'): Promise<void> {
-  const reply = (await chrome.runtime.sendMessage({ wwCloud: { action } })) as Reply | undefined
+async function cloudAction(action: 'signOut' | 'upload' | 'keepLocal' | 'syncNow' | 'switchWorkspace', workspaceId?: string): Promise<void> {
+  const reply = (await chrome.runtime.sendMessage({ wwCloud: { action, workspaceId } })) as Reply | undefined
   if (!reply?.ok) throw new Error(reply?.error ?? 'No response from the Wherewent background worker')
 }
 
@@ -83,6 +83,7 @@ export async function createChromeStore(): Promise<WherewentStore> {
           signOut: () => cloudAction('signOut'),
           decideLocal: (choice) => cloudAction(choice === 'upload' ? 'upload' : 'keepLocal'),
           syncNow: () => cloudAction('syncNow'),
+          switchWorkspace: (id) => cloudAction('switchWorkspace', id),
         }
       : undefined,
   }

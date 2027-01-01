@@ -73,6 +73,8 @@ export function AccountView({ onBack }: { onBack: () => void }) {
   const [state, store] = useWherewent()
   const [busy, setBusy] = useState(false)
   const [confirm, setConfirm] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const [switchingTo, setSwitchingTo] = useState<string | null>(null)
   const a = state.account
   if (!a) return null
   const pending = state.sync.pending
@@ -89,10 +91,50 @@ export function AccountView({ onBack }: { onBack: () => void }) {
           <p className="truncate text-[12px] text-ink-3">{a.email}</p>
         </div>
       </div>
-      <div className="rounded-lg border border-line bg-surface p-3 text-[13px]">
-        <p className="font-semibold">{a.workspaceName}</p>
-        <p className="text-[12px] text-ink-3 capitalize">{a.role}</p>
-      </div>
+      {a.workspaces.length > 1 ? (
+        <fieldset className="flex flex-col gap-1.5">
+          <legend className="mb-1 text-[12px] font-medium text-ink-2">Track in</legend>
+          {a.workspaces.map((w) => (
+            <label
+              key={w.id}
+              className={cx(
+                'flex items-center gap-2.5 rounded-lg border p-2.5 text-[13px] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-ring',
+                w.id === (switchingTo ?? a.workspaceId) ? 'border-primary bg-primary-soft' : 'border-line bg-surface hover:border-line-strong',
+              )}
+            >
+              <input
+                type="radio"
+                name="workspace"
+                checked={w.id === (switchingTo ?? a.workspaceId)}
+                disabled={busy}
+                onChange={async () => {
+                  setBusy(true)
+                  setSwitchingTo(w.id)
+                  setError(null)
+                  try {
+                    await store.cloud?.switchWorkspace(w.id)
+                  } catch (e) {
+                    setError(e instanceof Error ? e.message : String(e))
+                  } finally {
+                    setBusy(false)
+                    setSwitchingTo(null)
+                  }
+                }}
+                className="size-4 accent-[var(--ww-primary)]"
+              />
+              <span className="min-w-0 flex-1 truncate font-medium">{w.name}</span>
+              <span className="text-[12px] text-ink-3 capitalize">{switchingTo === w.id ? 'Switching…' : w.role}</span>
+            </label>
+          ))}
+          {state.active && <p className="text-[12px] text-ink-3">Switching stops the running timer first.</p>}
+          {error && <p role="alert" className="text-[12px] text-danger">{error}</p>}
+        </fieldset>
+      ) : (
+        <div className="rounded-lg border border-line bg-surface p-3 text-[13px]">
+          <p className="font-semibold">{a.workspaceName}</p>
+          <p className="text-[12px] text-ink-3 capitalize">{a.role}</p>
+        </div>
+      )}
       <SyncLine state={state} long />
       <div className="mt-auto flex flex-col gap-2">
         {confirm && pending > 0 && (

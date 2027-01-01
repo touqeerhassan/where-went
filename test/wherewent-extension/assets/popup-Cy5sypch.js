@@ -1,6 +1,6 @@
-import { _ as p, a as IconButton, c as ProjectDot, d as cx, f as projectColorVar, g as r$3, i as Eyebrow, m as useWherewent, n as mount, p as require_jsx_runtime, r as Button, t as dashboardUrl, u as Wordmark, v as require_react, y as __toESM } from "./mount-Beov-z5-.js";
-import { a as useNow, l as a$2, n as Onboarding, o as e$6, s as e$5 } from "./Onboarding-BldZ6kOA.js";
-import { t as a$3 } from "./Play.es-DJqoqJzZ.js";
+import { _ as p, a as IconButton, c as ProjectDot, d as cx, f as projectColorVar, g as r$3, i as Eyebrow, m as useWherewent, n as mount, p as require_jsx_runtime, r as Button, t as dashboardUrl, u as Wordmark, v as require_react, y as __toESM } from "./mount-sPJYVTD1.js";
+import { a as useNow, l as a$2, n as Onboarding, o as e$6, s as e$5 } from "./Onboarding-BYgmSQGu.js";
+import { t as a$3 } from "./Play.es-ChbmGyIL.js";
 import { $ as totalIn, B as formatClock, G as formatTime, J as startOfDay, L as entriesWithLive, M as PROJECT_COLORS, N as DAY, R as findProject, U as formatDuration, W as formatThreshold, X as timerElapsed, et as totalsByProject, j as webAppLink, q as recentPairs, z as findTask } from "./storage-BW67rsAw.js";
 // node_modules/@phosphor-icons/react/dist/defs/ArrowClockwise.es.js
 var import_react = /* @__PURE__ */ __toESM(require_react(), 1);
@@ -227,6 +227,8 @@ function AccountView({ onBack }) {
 	const [state, store] = useWherewent();
 	const [busy, setBusy] = (0, import_react.useState)(false);
 	const [confirm, setConfirm] = (0, import_react.useState)(false);
+	const [error, setError] = (0, import_react.useState)(null);
+	const [switchingTo, setSwitchingTo] = (0, import_react.useState)(null);
 	const a = state.account;
 	if (!a) return null;
 	const pending = state.sync.pending;
@@ -261,7 +263,57 @@ function AccountView({ onBack }) {
 					})]
 				})]
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			a.workspaces.length > 1 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("fieldset", {
+				className: "flex flex-col gap-1.5",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("legend", {
+						className: "mb-1 text-[12px] font-medium text-ink-2",
+						children: "Track in"
+					}),
+					a.workspaces.map((w) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+						className: cx("flex items-center gap-2.5 rounded-lg border p-2.5 text-[13px] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-ring", w.id === (switchingTo ?? a.workspaceId) ? "border-primary bg-primary-soft" : "border-line bg-surface hover:border-line-strong"),
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+								type: "radio",
+								name: "workspace",
+								checked: w.id === (switchingTo ?? a.workspaceId),
+								disabled: busy,
+								onChange: async () => {
+									setBusy(true);
+									setSwitchingTo(w.id);
+									setError(null);
+									try {
+										await store.cloud?.switchWorkspace(w.id);
+									} catch (e) {
+										setError(e instanceof Error ? e.message : String(e));
+									} finally {
+										setBusy(false);
+										setSwitchingTo(null);
+									}
+								},
+								className: "size-4 accent-[var(--ww-primary)]"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "min-w-0 flex-1 truncate font-medium",
+								children: w.name
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-[12px] text-ink-3 capitalize",
+								children: switchingTo === w.id ? "Switching…" : w.role
+							})
+						]
+					}, w.id)),
+					state.active && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-[12px] text-ink-3",
+						children: "Switching stops the running timer first."
+					}),
+					error && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						role: "alert",
+						className: "text-[12px] text-danger",
+						children: error
+					})
+				]
+			}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "rounded-lg border border-line bg-surface p-3 text-[13px]",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 					className: "font-semibold",
@@ -1088,4 +1140,4 @@ mount(() => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Popup, {
 	onOpenDashboard: () => void openTab(dashboardUrl())
 }));
 
-//# sourceMappingURL=popup-BHFfG9eO.js.map
+//# sourceMappingURL=popup-Cy5sypch.js.map

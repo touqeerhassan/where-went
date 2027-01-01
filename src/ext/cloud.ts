@@ -227,6 +227,51 @@ export function createCloud(config: CloudConfig, area: CloudArea, getController:
     return { uploaded, skipped }
   }
 
+  /**
+   * Move the extension to another workspace the user belongs to. A running
+   * timer is stopped (and synced) in the old one first; the local cache is
+   * then rebuilt from the new workspace.
+   */
+  async function switchWorkspace(workspaceId: string, expectedUserId?: string) {
+    const session = await loadSession()
+    const s0 = await currentState()
+    if (!session || !s0.account) throw new Error('Not signed in')
+    if (expectedUserId && expectedUserId !== s0.account.userId) throw new Error('The extension is signed in to a different account')
+    if (s0.account.workspaceId === workspaceId) return
+    const rows = await api.select<{ role: MemberRole; workspace_id: string; workspaces: { name: string } | null }>(
+      'memberships',
+      `select=role,workspace_id,workspaces(name)&user_id=eq.${session.user.id}&status=eq.active&order=joined_at.desc`,
+    )
+    const target = rows.find((r) => r.workspace_id === workspaceId)
+    if (!target) throw new Error('You are not a member of that workspace')
+    await getController().mutate((s, t) => (s.active ? E.stop(s, t).state : s), { sync: true })
+    await flushSoon()
+    await getController().mutate((s) =>
+      s.account
+        ? {
+            ...s,
+            account: {
+              ...s.account,
+              workspaceId,
+              workspaceName: target.workspaces?.name ?? 'Workspace',
+              role: target.role,
+              workspaces: rows.map((r) => ({ id: r.workspace_id, name: r.workspaces?.name ?? 'Workspace', role: r.role })),
+            },
+            projects: [],
+            tasks: [],
+            entries: [],
+            away: [],
+            active: null,
+            paused: null,
+            pendingResume: null,
+            autoResumed: null,
+          }
+        : s,
+    )
+    await area.remove([K.lastPull])
+    await pullNow()
+  }
+
   async function signOut() {
     // Try once to send what's waiting; whatever can't go is dropped with the session.
     await flushNow().catch(() => undefined)
@@ -274,6 +319,7 @@ export function createCloud(config: CloudConfig, area: CloudArea, getController:
   return {
     hooks: { afterCommit },
     signInWithCode,
+    switchWorkspace,
     decideLocal,
     signOut,
     flushSoon,
@@ -289,7 +335,8 @@ export function createCloud(config: CloudConfig, area: CloudArea, getController:
     async onPageOpen() {
       if (!(await loadSession())) return
       const last = ((await area.get([K.lastPull]))[K.lastPull] as number | undefined) ?? 0
-      if (now() - last > 30_000) await pullNow()
+      // Opening the popup should show changes made in the web app (new assignments, renamed projects).
+      if (now() - last > 3_000) await pullNow()
       await flushSoon()
     },
   }
