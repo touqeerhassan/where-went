@@ -86,6 +86,9 @@ const done = (state: State, effects: Effect[] = []): Step => ({ state, effects }
 
 /* ------------------------------------------------------------- helpers */
 
+/** Active minutes can never exceed the entry's length in whole minutes, rounded up. The server applies the same rule. */
+const clampActivity = (n: number, start: number, end: number) => Math.max(0, Math.min(n, Math.ceil((end - start) / MIN)))
+
 /** Close the running timer into an entry ending at `end` (never before it started). */
 function closeActive(s: State, end: number, endedBy: EntryEnd): State {
   const a = s.active
@@ -100,6 +103,7 @@ function closeActive(s: State, end: number, endedBy: EntryEnd): State {
     source: 'timer',
     endedBy,
   }
+  if (a.activeMinutes !== undefined) entry.activeMinutes = clampActivity(a.activeMinutes, a.startedAt, stop)
   return { ...s, active: null, entries: stop - a.startedAt >= 1000 ? [...s.entries, entry] : s.entries }
 }
 
@@ -135,7 +139,7 @@ function begin(s: State, ref: TaskRef, now: number, endedBy: EntryEnd): Step {
   let next = closeActive(s, now, endedBy)
   next = supersede(next, effects)
   const r = resolveTask(next, ref)
-  const active: ActiveTimer = { projectId: ref.projectId, taskId: r.taskId, startedAt: now }
+  const active: ActiveTimer = { projectId: ref.projectId, taskId: r.taskId, startedAt: now, activeMinutes: 0 }
   return done({ ...r.state, active, paused: null, lastSeen: now }, effects)
 }
 
@@ -234,7 +238,7 @@ export function active(s: State, now: number): Step {
       ...next,
       pendingResume: null,
       paused: null,
-      active: { projectId: p.projectId, taskId: p.taskId, startedAt: now },
+      active: { projectId: p.projectId, taskId: p.taskId, startedAt: now, activeMinutes: 0 },
       autoResumed: notice,
     }
     effects.push({ type: 'auto', notice })
@@ -247,10 +251,17 @@ export function active(s: State, now: number): Step {
   return done(next, effects)
 }
 
-/** Heartbeat alarm, every minute. */
-export function heartbeat(s: State, now: number): Step {
+/**
+ * Heartbeat alarm, every minute. `input` is whether there was keyboard or
+ * mouse input in the minute before it (chrome.idle.queryState(60)); while a
+ * timer runs, that minute counts as active.
+ */
+export function heartbeat(s: State, now: number, input = false): Step {
   const r = reconcile(s, now)
-  return { state: { ...r.state, lastSeen: now }, effects: r.effects }
+  let next: State = { ...r.state, lastSeen: now }
+  const a = next.active
+  if (input && a && a.activeMinutes !== undefined) next = { ...next, active: { ...a, activeMinutes: a.activeMinutes + 1 } }
+  return { state: next, effects: r.effects }
 }
 
 /**
@@ -311,7 +322,15 @@ export function addEntry(s: State, input: Pick<Entry, 'projectId' | 'taskId' | '
 }
 
 export function updateEntry(s: State, id: string, patch: Partial<Pick<Entry, 'projectId' | 'taskId' | 'start' | 'end'>>): State {
-  return { ...s, entries: s.entries.map((e) => (e.id === id ? { ...e, ...patch } : e)) }
+  return {
+    ...s,
+    entries: s.entries.map((e) => {
+      if (e.id !== id) return e
+      const next = { ...e, ...patch }
+      if (next.activeMinutes !== undefined) next.activeMinutes = clampActivity(next.activeMinutes, next.start, next.end)
+      return next
+    }),
+  }
 }
 
 export function deleteEntry(s: State, id: string): { state: State; removed: Entry | undefined } {

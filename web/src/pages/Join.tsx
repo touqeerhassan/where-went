@@ -123,6 +123,7 @@ export function Join({ token, session }: { token: string; session: Session | nul
           <ul className="mt-1.5 flex flex-col gap-1 text-ink-2">
             <li>✓ Your time entries, projects and tasks</li>
             <li>✓ Away time: when the timer stopped because you were idle</li>
+            <li>✓ Activity: whether there was keyboard or mouse input in each tracked minute, shown as a %. You see yours too.</li>
             <li>✕ Never screenshots, keystrokes, websites or app names</li>
           </ul>
         </div>

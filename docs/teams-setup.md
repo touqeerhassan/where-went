@@ -118,6 +118,26 @@ npm run build:cloud && E2E_PASSWORD='...' npm run e2e:teams
 
 The test runs in two browsers: the owner in the web app, and the member with the extension. It goes through the real UI: rename the workspace, create projects and a task, invite by link, join from the link, connect, "No projects assigned yet", assign one project, the member sees only that project, Tracking now updates live, week totals, switching workspace, revoking the link, and removing the member. It resets itself at the start by removing the member through the normal owner action, so it can run again on the same test accounts.
 
+## Milestone 3: reports
+
+`/reports` replaces the placeholder. Everything on it follows one set of filters, kept in the URL so a report can be bookmarked or shared with someone on the team:
+
+- **Dates:** Day, Week (Monday start), Month, Last 30 days, Custom, with previous and next. All in the viewer's local time.
+- **Projects, People, Tasks:** multi-select, combinable. Members get no People filter: the database only returns their own rows.
+- **Five tabs:** Summary (KPIs, daily or weekly stacked totals, projects, top tasks), By person (stacked bars and a person × project table with activity, away and idle stops), By project (projects with their tasks), Timeline (one person, a row per day, tracked blocks and hatched away time, the chosen day's entries), Entries (every row, sortable, with running, manual and edited badges).
+- **KPIs:** Tracked, Avg activity, Away while tracking, Idle stops. Entries that overlap the range are clipped to it. Running timers count up to now and keep counting while the page is open. The page reloads live when anyone's entries or timers change.
+- **Export CSV:** exactly the rows the filters show, clipped to the range, with person, email, project, task, flags and activity %. Names starting with `=`, `+`, `-` or `@` are prefixed with `'` so a spreadsheet treats them as text.
+- **Phones:** filters and tabs wrap or scroll, tables scroll sideways with the name column pinned, and Entries becomes a list.
+
+**Activity.** On every one-minute heartbeat while a timer runs, the extension asks `chrome.idle.queryState(60)` whether there was input in the last minute, and counts a yes on the running timer. The count is saved on the entry as `activeMinutes` and syncs as `time_entries.active_minutes`. Activity % is active minutes ÷ whole tracked minutes, weighted by time across entries. Manual entries, entries from before this release and entries under a minute are "not measured" and left out of the average, not counted as 0%. Because the timer already stops after the idle threshold, expect 80 to 98%.
+
+**Migration** `20270102000006_reports.sql` (not applied yet):
+
+- `time_entries.active_minutes` becomes nullable with no default, and existing zeros become NULL (they were a placeholder, never a measurement).
+- A trigger caps it at the entry's length in minutes, drops it on manual entries, and makes it write-once, so editing an entry can't raise its activity.
+- `report_entries(ws, from_ts, to_ts, project_ids, user_ids, task_ids)` and `report_away(...)` return the rows behind every view, clipped to the range, with running timers included. Both are `SECURITY INVOKER`, so row-level security decides who sees what. A NULL filter means all. Away periods are tied to the entry that stopped for idle right before them, so project and task filters apply to away time too.
+- Tests: `supabase/tests/reports.test.ts` checks totals against a brute-force sum of raw entries for 144 combinations of range, projects, people and tasks, plus member and outsider access, running timers, clamping and away attribution. `web/src/reports/data.test.ts` covers the ranges, grouping (including entries across midnight), activity weighting and the CSV.
+
 ## Security notes for review
 
 - Every rule is in Postgres. Helpers are `SECURITY DEFINER` with an empty `search_path`, and column-level grants stop people changing their email, their plan, or moving rows between workspaces.

@@ -96,7 +96,7 @@ export function SettingsView({ state, onExport }: { state: State; onExport: (f: 
           <p className="flex gap-2.5 text-[13px] leading-relaxed text-ink-2">
             <HardDriveIcon size={18} className="mt-0.5 shrink-0 text-primary-ink" aria-hidden="true" />
             {state.account
-              ? `You're signed in as ${state.account.email}. Your entries, away time and running timer sync to ${state.account.workspaceName}, where its owner and admins can see them. Screenshots, keystrokes and websites are never recorded.`
+              ? `You're signed in as ${state.account.email}. Your entries, away time, running timer and activity level (whether there was any input in each tracked minute) sync to ${state.account.workspaceName}, where its owner and admins can see them. Screenshots, keystrokes and websites are never recorded.`
               : 'Everything is stored in this browser profile. Nothing is sent anywhere while you are signed out.'}
           </p>
           {!state.account && (

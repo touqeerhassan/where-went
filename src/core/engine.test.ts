@@ -33,9 +33,9 @@ beforeEach(() => {
 afterEach(() => vi.useRealTimers())
 
 describe('timer basics', () => {
-  it('stores only {projectId, taskId, startedAt}; elapsed comes from timestamps', () => {
+  it('stores only {projectId, taskId, startedAt, activeMinutes}; elapsed comes from timestamps', () => {
     const s = E.start(base(), { projectId: 'p1', taskId: 't1' }, T0).state
-    expect(s.active).toEqual({ projectId: 'p1', taskId: 't1', startedAt: T0 })
+    expect(s.active).toEqual({ projectId: 'p1', taskId: 't1', startedAt: T0, activeMinutes: 0 })
     vi.advanceTimersByTime(25 * MIN)
     const stopped = E.stop(s, Date.now()).state
     expect(stopped.active).toBeNull()
@@ -121,7 +121,7 @@ describe('return: Ask me', () => {
     const asked = E.active(gone, T0 + HOUR + 10 * MIN).state
     const click = T0 + HOUR + 11 * MIN
     const r = E.resolveReturn(asked, { action: 'resume' }, click)
-    expect(r.state.active).toEqual({ projectId: 'p1', taskId: 't1', startedAt: click })
+    expect(r.state.active).toEqual({ projectId: 'p1', taskId: 't1', startedAt: click, activeMinutes: 0 })
     expect(r.state.pendingResume).toBeNull()
     expect(r.effects).toContainEqual({ type: 'clear-return' })
     const tracked = r.state.entries.reduce((n, e) => n + e.end - e.start, 0)
@@ -144,7 +144,7 @@ describe('return: Auto-resume', () => {
     const gone = E.idle(auto(running({ lastSeen: T0 + HOUR })), T0 + HOUR).state
     const back = T0 + HOUR + 14 * MIN
     const r = E.active(gone, back)
-    expect(r.state.active).toEqual({ projectId: 'p1', taskId: 't1', startedAt: back })
+    expect(r.state.active).toEqual({ projectId: 'p1', taskId: 't1', startedAt: back, activeMinutes: 0 })
     expect(r.state.pendingResume).toBeNull()
     expect(r.state.autoResumed).toEqual({ projectId: 'p1', taskId: 't1', awayStart: T0 + HOUR - 2 * MIN, returnedAt: back })
     expect(r.effects).toEqual([{ type: 'auto', notice: r.state.autoResumed }])
@@ -221,6 +221,27 @@ describe('sleep and restart recovery', () => {
     const r = E.heartbeat(running({ lastSeen: T0 + 50 * MIN }), T0 + 5 * HOUR)
     expect(r.state.entries[0].end).toBe(T0 + 50 * MIN)
     expect(r.state.lastSeen).toBe(T0 + 5 * HOUR)
+  })
+
+  it('activity: heartbeats with input count minutes; the entry keeps them, capped at its length', () => {
+    let s = E.start(base(), { projectId: 'p1' }, T0).state
+    for (let i = 1; i <= 6; i++) s = E.heartbeat(s, T0 + i * MIN, i !== 3).state
+    expect(s.active?.activeMinutes).toBe(5)
+    s = E.stop(s, T0 + 6 * MIN + 10 * SEC).state
+    expect(s.entries[0].activeMinutes).toBe(5)
+    // Shortening the entry later caps the count.
+    s = E.updateEntry(s, s.entries[0].id, { end: T0 + 2 * MIN })
+    expect(s.entries[0].activeMinutes).toBe(2)
+  })
+
+  it('activity: not measured for manual entries or timers from before counting existed', () => {
+    const manual = E.addEntry(base(), { projectId: 'p1', taskId: null, start: T0, end: T0 + HOUR }).entry
+    expect(manual.activeMinutes).toBeUndefined()
+    let s = running() // a stored timer with no activeMinutes field
+    s = E.heartbeat(s, T0 + MIN, true).state
+    expect(s.active?.activeMinutes).toBeUndefined()
+    s = E.stop(s, T0 + 2 * MIN).state
+    expect(s.entries[0].activeMinutes).toBeUndefined()
   })
 
   it('normal heartbeats do not touch a running timer', () => {

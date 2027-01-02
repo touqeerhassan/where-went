@@ -29,8 +29,19 @@ describe('diffOps', () => {
     const s2 = E.idle({ ...s1, lastSeen: T0 + 30 * MIN }, T0 + 30 * MIN).state
     const ops2 = diffOps(s1, s2, ctx)
     expect(ops2.map((o) => o.t)).toEqual(['entry', 'active'])
-    expect(ops2[0]).toMatchObject({ row: { project_id: 'p1', ended_by: 'idle', started_at: new Date(T0).toISOString(), ended_at: new Date(T0 + 28 * MIN).toISOString() } })
+    expect(ops2[0]).toMatchObject({ row: { project_id: 'p1', ended_by: 'idle', started_at: new Date(T0).toISOString(), ended_at: new Date(T0 + 28 * MIN).toISOString(), active_minutes: 0 } })
     expect(ops2[1]).toMatchObject({ row: null })
+  })
+
+  it('activity: counted minutes travel with the entry; manual entries send none', () => {
+    let s = E.start(signedIn(), { projectId: 'p1' }, T0).state
+    for (let i = 1; i <= 5; i++) s = E.heartbeat(s, T0 + i * MIN, i !== 2).state
+    const stopped = E.stop(s, T0 + 5 * MIN).state
+    expect(diffOps(s, stopped, ctx).find((o) => o.t === 'entry')).toMatchObject({ row: { active_minutes: 4 } })
+    const manual = E.addEntry(stopped, { projectId: 'p1', taskId: null, start: T0 + 60 * MIN, end: T0 + 120 * MIN }).state
+    expect(diffOps(stopped, manual, ctx).find((o) => o.t === 'entry')).toMatchObject({ row: { source: 'manual', active_minutes: null } })
+    // Heartbeats change only the local count, so they don't rewrite the server's running timer every minute.
+    expect(diffOps(E.heartbeat(s, T0 + 6 * MIN, false).state, E.heartbeat(s, T0 + 6 * MIN, true).state, ctx)).toEqual([])
   })
 
   it('returning adds the away period; editing and deleting entries are captured', () => {

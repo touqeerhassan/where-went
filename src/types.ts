@@ -30,6 +30,12 @@ export interface Entry {
   end: number
   source: 'timer' | 'manual'
   endedBy: EntryEnd
+  /**
+   * Minutes of this entry with any keyboard or mouse input, counted on the
+   * one-minute heartbeat while the timer ran. Absent = not measured (manual
+   * entries, and entries recorded before activity was counted).
+   */
+  activeMinutes?: number
 }
 
 /** A period the user was away (idle) while a timer had been running. Never counted. */
@@ -47,6 +53,8 @@ export interface ActiveTimer {
   projectId: string
   taskId: string | null
   startedAt: number
+  /** Heartbeats so far that saw input in the minute before them. Absent on timers started before this was counted. */
+  activeMinutes?: number
 }
 
 /** A timer the user paused. Its last segment is already saved as an entry. */

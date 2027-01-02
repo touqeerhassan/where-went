@@ -65,7 +65,7 @@ describe('full cycle: start, idle, return, resume', () => {
     vi.advanceTimersByTime(20 * SEC)
     await ctl.onNotificationButton('ask', 0)
     s = await state()
-    expect(s.active).toEqual({ projectId: 'p1', taskId: 't1', startedAt: T0 + 44 * MIN + 20 * SEC })
+    expect(s.active).toEqual({ projectId: 'p1', taskId: 't1', startedAt: T0 + 44 * MIN + 20 * SEC, activeMinutes: 0 })
     expect(platform.calls.at(-1)).toEqual({ type: 'clear-return' })
   })
 
@@ -84,7 +84,7 @@ describe('full cycle: start, idle, return, resume', () => {
     platform.idleState = 'active'
     await ctl.onIdleState('active')
     const s = await state()
-    expect(s.active).toEqual({ projectId: 'p1', taskId: 't1', startedAt: T0 + 34 * MIN })
+    expect(s.active).toEqual({ projectId: 'p1', taskId: 't1', startedAt: T0 + 34 * MIN, activeMinutes: 0 })
     expect(platform.calls).toContainEqual({ type: 'auto', projectId: 'p1', awayStart: T0 + 18 * MIN, returnedAt: T0 + 34 * MIN })
     await ctl.onNotificationButton('auto', 0)
     expect(platform.calls.at(-1)).toEqual({ type: 'open-prompt', mode: 'switch' })
@@ -113,7 +113,7 @@ describe('worker restarts and recovery', () => {
     await fresh.init()
     await fresh.onCommand({ cmd: 'sync' })
     const s = await state()
-    expect(s.active).toEqual({ projectId: 'p1', taskId: 't1', startedAt: T0 })
+    expect(s.active).toEqual({ projectId: 'p1', taskId: 't1', startedAt: T0, activeMinutes: 0 })
     expect(Date.now() - s.active!.startedAt).toBe(25 * MIN)
     expect(s.entries).toEqual([])
   })
@@ -130,6 +130,21 @@ describe('worker restarts and recovery', () => {
     const s = await state()
     expect(s.entries).toHaveLength(1)
     expect(s.entries[0].end - s.entries[0].start).toBe(20 * MIN + 30 * SEC)
+  })
+
+  it('activity: each heartbeat that saw input in the last minute counts one active minute', async () => {
+    const { ctl, platform, state } = setup({ idle: 'active' })
+    await ctl.onCommand({ cmd: 'start', ref: { projectId: 'p1' } })
+    for (let i = 0; i < 10; i++) {
+      platform.idleState = i % 5 === 4 ? 'idle' : 'active' // 2 quiet minutes out of 10
+      vi.advanceTimersByTime(MIN)
+      await ctl.onHeartbeat()
+    }
+    expect((await state()).active?.activeMinutes).toBe(8)
+    await ctl.onCommand({ cmd: 'stop' })
+    const s = await state()
+    expect(s.entries[0].activeMinutes).toBe(8)
+    expect(s.entries[0].end - s.entries[0].start).toBe(10 * MIN)
   })
 
   it('heartbeat writes only lastSeen', async () => {
