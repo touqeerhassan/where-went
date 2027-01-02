@@ -55,12 +55,11 @@ These are made once, in the browser:
 
 ## The website and privacy policy (wherewent.site)
 
-The landing page and the privacy policy are a second Cloudflare Pages project on the same repository:
+The landing page and the privacy policy are served by GitHub Pages from a separate repository, `touqeerhassan/wherewent-site`, with its DNS on Namecheap. It holds built files only. To update it:
 
-- Project name: `wherewent-site`.
-- Build command: `npm run build:landing:prod`.
-- Output directory: `dist-landing`.
-- Production branch: `main`.
-- Custom domain: `wherewent.site`.
+1. Build: `npm run build:landing:prod` in this repo, from `main`.
+2. Copy everything in `dist-landing/` to the root of `wherewent-site`, replacing `assets/`, `index.html`, `privacy.html`, `og.png` and `robots.txt`.
+3. Keep `CNAME` and `.nojekyll`.
+4. Open a pull request there.
 
-The privacy policy is then at `https://wherewent.site/privacy.html`. That URL goes in the Google OAuth consent screen and the Chrome Web Store listing.
+The policy's source is `src/landing/privacy.html` here, so edit it here. It's served at `https://wherewent.site/privacy.html`, the URL the Google OAuth consent screen and the Chrome Web Store listing use.
