@@ -131,12 +131,25 @@ The test runs in two browsers: the owner in the web app, and the member with the
 
 **Activity.** On every one-minute heartbeat while a timer runs, the extension asks `chrome.idle.queryState(60)` whether there was input in the last minute, and counts a yes on the running timer. The count is saved on the entry as `activeMinutes` and syncs as `time_entries.active_minutes`. Activity % is active minutes ÷ whole tracked minutes, weighted by time across entries. Manual entries, entries from before this release and entries under a minute are "not measured" and left out of the average, not counted as 0%. Because the timer already stops after the idle threshold, expect 80 to 98%.
 
-**Migration** `20270102000006_reports.sql` (not applied yet):
+**Migration** `20270102000006_reports.sql` (applied to the live project on January 2, 2027):
 
 - `time_entries.active_minutes` becomes nullable with no default, and existing zeros become NULL (they were a placeholder, never a measurement).
 - A trigger caps it at the entry's length in minutes, drops it on manual entries, and makes it write-once, so editing an entry can't raise its activity.
 - `report_entries(ws, from_ts, to_ts, project_ids, user_ids, task_ids)` and `report_away(...)` return the rows behind every view, clipped to the range, with running timers included. Both are `SECURITY INVOKER`, so row-level security decides who sees what. A NULL filter means all. Away periods are tied to the entry that stopped for idle right before them, so project and task filters apply to away time too.
 - Tests: `supabase/tests/reports.test.ts` checks totals against a brute-force sum of raw entries for 144 combinations of range, projects, people and tasks, plus member and outsider access, running timers, clamping and away attribution. `web/src/reports/data.test.ts` covers the ranges, grouping (including entries across midnight), activity weighting and the CSV.
+
+### Live test
+
+```bash
+npm run build:cloud && E2E_PASSWORD='...' npm run e2e:reports
+```
+
+Use fresh test users (away periods can't be deleted through the API, so a rerun on the same users doubles the away total), and delete them afterwards. It checks, against the real project:
+
+- **Server rules:** activity is capped at the entry length, dropped on manual entries and can't be changed later, and a member asking `report_entries` for someone else gets nothing.
+- **Owner's Reports page:** exact KPIs for a custom range and for the People and Projects filters, every tab, the manual badge, and a CSV that adds up.
+- **Member's page:** only their own time, with no People filter.
+- **Extension:** real input is counted as an active minute and synced, and the owner's report shows the timer running live, then the finished entry with its activity.
 
 ## Security notes for review
 

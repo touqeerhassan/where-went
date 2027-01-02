@@ -26,6 +26,7 @@
     "build:cloud": "tsc -b && vite build --mode cloud",
     "e2e:cloud": "xvfb-run -a node e2e/cloud.mjs",
     "e2e:teams": "xvfb-run -a node e2e/teams.mjs",
+    "e2e:reports": "xvfb-run -a node e2e/reports.mjs",
     "build:web:prod": "vite build --config vite.web.config.ts --mode prod",
     "build:prod": "tsc -b && vite build --mode prod",
     "build:landing:prod": "vite build --config vite.landing.config.ts --mode prod",
