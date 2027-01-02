@@ -29,7 +29,7 @@ Upload `wherewent-<version>.zip`. `manifest.json` sits at the root of the zip, a
 | Field | Value |
 |---|---|
 | Name | Wherewent |
-| Summary (132 chars max) | Time tracker for people juggling many projects. Stops when you go idle, asks or resumes when you return. Local only. |
+| Summary (132 chars max) | Time tracker for people juggling many projects. Stops when you go idle, asks or resumes when you return. No account needed. |
 | Category | Productivity / Tools (pick the closest one offered) |
 | Language | English |
 
@@ -45,7 +45,9 @@ Upload `wherewent-<version>.zip`. `manifest.json` sits at the root of the zip, a
 >
 > The dashboard shows time per project by day, week, month or six months, plus a timeline with your away gaps. You can edit, delete or add entries, manage projects and tasks, and export to CSV or JSON.
 >
-> Private by design: no account, no sync, no analytics, and the extension makes no network requests. Data stays in your browser, and entries older than 6 months are deleted automatically.
+> No account needed: on your own, your data stays in your browser and entries older than 6 months are deleted automatically.
+>
+> Working in a team? Sign in with Google to sync your time to your team's workspace. The owner invites people by link and assigns projects, and the owner and admins see everyone's time on the web app. Wherewent never records screenshots, keystrokes, websites or app names, and has no analytics.
 
 ### Graphics
 
@@ -62,7 +64,7 @@ Everything below is already made and sized in [`assets/store/`](./assets/store/R
 
 **Single purpose description:**
 
-> Wherewent tracks how much time the user spends on their own projects and tasks. It runs a timer the user starts, stops it automatically when the user goes idle, and lets them resume or switch when they return, with all data stored only on their device.
+> Wherewent tracks how much time the user spends on their own projects and tasks. It runs a timer the user starts, stops it automatically when the user goes idle, and lets them resume or switch when they return, with data stored on their device, or synced to their team's workspace if they choose to sign in.
 
 **Permission justifications:**
 
@@ -71,44 +73,29 @@ Everything below is already made and sized in [`assets/store/`](./assets/store/R
 | `storage` | Saves the user's projects, tasks, time entries and settings locally in `chrome.storage.local`. This is the extension's only data store. |
 | `unlimitedStorage` | Up to six months of time entries are kept on the device. Without it, the default storage quota could be reached and new entries would fail to save, losing tracked time. |
 | `idle` | Detects when the user stops using the computer (no input for their chosen threshold, or a locked screen), so the running timer stops and idle time is not counted. That is the extension's core feature. It reads only active, idle or locked, and nothing about what the user is doing. |
-| `alarms` | A one-minute heartbeat records when the browser was last running, so time is not over-counted after sleep or after Chrome was closed. A daily alarm deletes entries older than six months. |
+| `alarms` | A one-minute heartbeat records when the browser was last running, so time is not over-counted after sleep or after Chrome was closed. When signed in, the same heartbeat sends pending changes. A daily alarm deletes entries older than six months for people who aren't signed in. |
 | `notifications` | When the user returns from idle, a notification lets them resume their previous task or choose another. With Auto-resume on, it tells them the timer resumed and offers a Switch button. |
 | Host permissions | None requested. |
-| Remote code | **No.** All code is in the package. The extension's CSP blocks remote scripts and all network connections (`connect-src 'none'`). |
+| Remote code | **No.** All code is in the package, and the CSP blocks remote scripts. Network connections are allowed only to the Wherewent sync server (`connect-src https://wfwehitpxzdzsyobifac.supabase.co`), and the extension only makes them once the user signs in. |
+| `externally_connectable` | Only `https://app.wherewent.site/*`, so the Wherewent web app can hand the extension a single-use sign-in code, and switch its workspace after the user joins a team. |
 
-**Data usage:** choose **none** of the data categories. Wherewent does not collect or transmit personally identifiable information, health, financial, authentication, personal communications, location, web history, user activity or website content. Idle state is used on the device only and never stored beyond the time entries the user creates. Then certify all three statements:
+**Data usage:** tick these categories. They apply only when the user signs in:
+
+- **Personally identifiable information:** name and email address, from Google sign-in.
+- **Authentication information:** the sign-in session the extension keeps after the user connects it.
+- **User activity:** time entries, away periods and the running timer. These are the timer data the user creates, plus when they went idle. No clicks, keystrokes or browsing.
+
+Leave health, financial, personal communications, location, web history and website content unticked. Then certify all three statements:
 
 - [x] I do not sell or transfer user data to third parties, apart from the approved use cases.
 - [x] I do not use or transfer user data for purposes unrelated to my item's single purpose.
 - [x] I do not use or transfer user data to determine creditworthiness or for lending purposes.
 
-**Privacy policy URL:** publish the landing page (`npm run build:landing`) and use `https://<your-domain>/privacy.html`. Its text matches the policy below.
+**Privacy policy URL:** `https://wherewent.site/privacy.html` (the landing page, built with `npm run build:landing:prod`). See section 5.
 
-## 5. Privacy policy text
+## 5. Privacy policy
 
-> **Wherewent privacy policy**
->
-> *Last updated: [date of submission]*
->
-> **Short version: no data leaves your device.** Wherewent has no account, no servers and no analytics, and the extension makes no network requests.
->
-> **What the extension stores.** The projects and tasks you create, your time entries (project, task, start and end time), the periods you were away while a timer was running, your settings, and a "last seen" timestamp updated once a minute.
->
-> **Where it is stored.** Only in your Chrome profile's local extension storage (`chrome.storage.local`), on the device you are using. It is not synced to other devices or copied anywhere else. Uninstalling the extension removes it.
->
-> **What we collect.** Nothing. The extension does not send your data, usage statistics, crash reports or identifiers to us or to anyone else. It contains no analytics or advertising code and loads no remote code.
->
-> **Idle detection.** To stop the timer when you step away, Wherewent uses Chrome's built-in idle detection, which reports only whether you are active, idle or locked. It does not record what you type, the sites you visit or what is on your screen.
->
-> **Notifications.** Notifications are created locally by Chrome and are not sent through any server.
->
-> **Retention.** Entries older than 6 months are deleted automatically on your device. You can delete any entry at any time, or everything by uninstalling.
->
-> **Export.** You can export your data as CSV or JSON. The file is created in your browser and saved to your downloads. Nothing is uploaded.
->
-> **Changes.** If this policy changes, the date above changes with it. Anything that would send data off your device would be a different product, and we would say so plainly.
->
-> **Contact.** [support email]
+The policy is `src/landing/privacy.html`, published at `https://wherewent.site/privacy.html`. Use that URL for the store's privacy policy field and for the Google OAuth consent screen. Don't keep a second copy of the text here. If what the extension collects changes, update that page first.
 
 ## 6. Distribution
 

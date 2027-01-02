@@ -74,8 +74,10 @@ export function Onboarding({ onSignIn }: { onSignIn?: () => void } = {}) {
               <Point icon={<HourglassMediumIcon size={18} />} title="Stops when you go idle">
                 Away time is never counted. You decide what happens when you return.
               </Point>
-              <Point icon={<HardDriveIcon size={18} />} title="Stays in this browser">
-                No account, no sync, no analytics. Export whenever you like.
+              <Point icon={<HardDriveIcon size={18} />} title={onSignIn ? 'No account needed' : 'Stays in this browser'}>
+                {onSignIn
+                  ? 'Your time stays in this browser unless you sign in to a team. No analytics. Export whenever you like.'
+                  : 'No account, no sync, no analytics. Export whenever you like.'}
               </Point>
             </ul>
             {onSignIn && (

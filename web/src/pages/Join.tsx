@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import type { Session } from '@supabase/supabase-js'
 import { CheckIcon, PuzzlePieceIcon } from '@phosphor-icons/react'
 import { Button, Wordmark } from '../../../src/extension/ui'
-import { PASSWORD_LOGIN } from '../env'
+import { PASSWORD_LOGIN, PRIVACY_URL } from '../env'
 import { findExtension, sendToExtension } from '../ext'
 import { Link, navigate } from '../router'
 import { supabase } from '../supabase'
@@ -158,6 +158,9 @@ export function Join({ token, session }: { token: string; session: Session | nul
         )}
         <div className="mt-3"><ErrorLine error={error} /></div>
         <p className="mt-4 text-center text-[12px] text-ink-3">Link expires on {dateFmt.format(new Date(preview.expires_at))} · No password, no emails</p>
+        <p className="mt-5 text-center text-[12px] text-ink-3">
+          <a href={PRIVACY_URL} className="underline underline-offset-2 hover:text-ink">Privacy policy</a>
+        </p>
       </Card>
     </Centered>
   )

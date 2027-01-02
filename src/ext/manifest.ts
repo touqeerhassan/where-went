@@ -25,7 +25,7 @@ export function buildManifest(version: string, dev = false, cloud?: ManifestClou
     name: dev ? 'Wherewent (dev)' : 'Wherewent',
     short_name: 'Wherewent',
     version,
-    description: 'Time tracker for people juggling many projects. Stops when you go idle, asks or resumes when you return. Local only.',
+    description: 'Time tracker for people juggling many projects. Stops when you go idle, asks or resumes when you return. No account needed.',
     minimum_chrome_version: '116',
     icons: { 16: 'icons/16.png', 32: 'icons/32.png', 48: 'icons/48.png', 128: 'icons/128.png' },
     action: {

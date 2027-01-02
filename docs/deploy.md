@@ -52,3 +52,15 @@ These are made once, in the browser:
 - **Previews use the live database.** There is only one Supabase project. Row-level security still applies, and a preview can't change the schema, because migrations are applied separately. A separate staging project is worth it once there are paying teams.
 - **The extension only talks to production.** It accepts sign-in handoffs from `https://app.wherewent.site` only, so "Connect the extension" works on production, not on preview links.
 - **The extension release build** is `npm run build:prod`. It points at `https://app.wherewent.site`. The Chrome Web Store upload, the store's extension ID, and removing the development `key` from the manifest are part of Milestone 4.
+
+## The website and privacy policy (wherewent.site)
+
+The landing page and the privacy policy are a second Cloudflare Pages project on the same repository:
+
+- Project name: `wherewent-site`.
+- Build command: `npm run build:landing:prod`.
+- Output directory: `dist-landing`.
+- Production branch: `main`.
+- Custom domain: `wherewent.site`.
+
+The privacy policy is then at `https://wherewent.site/privacy.html`. That URL goes in the Google OAuth consent screen and the Chrome Web Store listing.

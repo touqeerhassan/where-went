@@ -165,13 +165,13 @@ const screenshots = (
 
     <Asset name="screenshot-5-privacy" w={1280} h={800}>
       <div className="absolute top-0 left-[80px] flex h-full w-[440px] flex-col justify-center">
-        <Headline eyebrow="Private by design" title="Nothing leaves your browser." size={52} />
+        <Headline eyebrow="Private by design" title="Your hours, your call." size={52} />
         <div className="mt-8">
           <Points
             items={[
-              ['No account', 'Nothing to sign up for. Install and start.'],
-              ['No analytics, no network calls', 'The extension never sends or fetches anything.'],
-              ['Stored on this device', 'Kept in Chrome for 6 months, then deleted automatically.'],
+              ['No account needed', 'On your own, everything stays in this browser.'],
+              ['Sign in only for a team', 'Time syncs to your team\u2019s workspace. Owners and admins see it.'],
+              ['No surveillance', 'Never screenshots, keystrokes, websites or app names. No analytics.'],
               ['Export any time', 'Every entry as CSV or JSON, in one click.'],
             ]}
           />
@@ -229,7 +229,7 @@ const promos = (
         </p>
         <div>
           <p className="font-display text-[30px] leading-[1.08] font-semibold tracking-[-0.01em]">Know where the time went.</p>
-          <p className="mt-2 text-[14px] text-white/85">Stops itself when you go idle. Local only.</p>
+          <p className="mt-2 text-[14px] text-white/85">Stops itself when you go idle. No account needed.</p>
         </div>
         <GapStrip onDark height={16} />
       </div>
@@ -242,7 +242,7 @@ const promos = (
         </p>
         <h1 className="mt-6 font-display text-[60px] leading-[1.02] font-semibold tracking-[-0.02em]">Know where the time went.</h1>
         <p className="mt-5 text-[20px] leading-relaxed text-ink-2">
-          A Chrome time tracker for people running several projects. It stops itself when you go idle. No account, nothing leaves your browser.
+          A Chrome time tracker for people running several projects. It stops itself when you go idle. No account needed, and teams can sign in to sync.
         </p>
         <div className="mt-8 w-[420px]">
           <GapStrip height={18} />

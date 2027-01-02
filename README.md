@@ -1,6 +1,6 @@
 # Wherewent
 
-A Manifest V3 Chrome extension for tracking time across several projects. It runs locally only. The timer stops itself when you go idle. When you come back, it either asks what you are doing or resumes for you, depending on a setting. Nothing leaves the device, and there is no account, no sync and no analytics.
+A Manifest V3 Chrome extension for tracking time across several projects. The timer stops itself when you go idle. When you come back, it either asks what you are doing or resumes for you, depending on a setting. It works without an account, and then nothing leaves the device. Teams can optionally sign in with Google to sync to a shared workspace (see [docs/teams-setup.md](docs/teams-setup.md)). There are no analytics in either mode.
 
 The repo also contains the design prototype and the landing page (see the end of this file). The visual direction and design tokens are documented in [DESIGN.md](./DESIGN.md).
 
