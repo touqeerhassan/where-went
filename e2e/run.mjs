@@ -114,7 +114,7 @@ let workedUntil = 0
 // ---- Cycle 1: Ask me
 console.log('\n# Ask me')
 const a1 = await startTimer('Homepage')
-check(a1 && Object.keys(a1).sort().join() === 'projectId,startedAt,taskId', 'active timer stored as {projectId, taskId, startedAt}')
+check(a1 && Object.keys(a1).sort().join() === 'activeMinutes,projectId,startedAt,taskId' && a1.activeMinutes === 0, 'active timer stored as {projectId, taskId, startedAt, activeMinutes: 0}')
 const idle1 = await waitFor(async () => {
   const s = await storage()
   return s.pendingResume && !s.active ? { s, at: Date.now() } : null

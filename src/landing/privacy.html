@@ -39,10 +39,10 @@
     <main id="main" tabindex="-1" class="mx-auto max-w-3xl px-5 py-14">
       <article class="[&_h2]:mt-12 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-semibold [&_h3]:mt-6 [&_h3]:font-semibold [&_li]:mt-2 [&_p]:mt-4 [&_p]:leading-relaxed [&_p]:text-ink-2 [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:leading-relaxed [&_ul]:text-ink-2 [&_a]:underline [&_a]:underline-offset-4">
         <h1 class="font-display text-5xl leading-tight font-semibold tracking-[-0.02em]">Privacy policy</h1>
-        <p class="text-sm text-ink-3!">Last updated <time datetime="2027-01-02">January 2, 2027</time></p>
+        <p class="text-sm text-ink-3!">Last updated <time datetime="2027-01-03">January 3, 2027</time></p>
 
         <div class="mt-8 rounded-lg border border-line bg-surface p-5">
-          <p class="mt-0! text-lg leading-relaxed text-ink!"><strong>The short version:</strong> without an account, your time data stays in your browser. If you sign in with Google to track time with a team, your entries, away time and live timer are stored on our servers, and your team's owner and admins can see them. We never record screenshots, keystrokes, websites or app names, and we don't sell data or run ads or analytics.</p>
+          <p class="mt-0! text-lg leading-relaxed text-ink!"><strong>The short version:</strong> without an account, your time data stays in your browser. If you sign in with Google to track time with a team, your entries, away time, live timer and activity level (whether there was any keyboard or mouse input in each tracked minute) are stored on our servers, and your team's owner and admins can see them. We never record screenshots, keystrokes, websites or app names, and we don't sell data or run ads or analytics.</p>
         </div>
 
         <h2>Who runs Wherewent</h2>
@@ -64,6 +64,7 @@
           <li><strong>Workspaces and membership:</strong> the workspaces you belong to, your role in each (owner, admin or member), and when you joined or were removed.</li>
           <li><strong>Projects and tasks:</strong> their names and colours, and who created them.</li>
           <li><strong>Time entries:</strong> the project and task, when each entry started and ended, whether it came from the timer or was added by hand, how it ended (stopped, paused, switched, or because you went idle), whether it was edited later, and when our server received it.</li>
+          <li><strong>Activity level:</strong> for each entry recorded by the timer, the number of its minutes in which there was any keyboard or mouse input. Once a minute while a timer runs, the extension asks Chrome whether you were active in the last minute and gets back only yes or no. It never sees which keys you pressed, how many, or where the mouse was. Reports show this as a percentage of tracked time. Entries you add by hand have no activity level.</li>
           <li><strong>Away periods:</strong> when the timer stopped because you were idle, and when you came back.</li>
           <li><strong>Your running timer:</strong> which project and task you're tracking, and since when, while the timer runs.</li>
           <li><strong>Invite links:</strong> for links you make, the role, expiry, number of uses and who made the link. Only a scrambled hash of each link is stored, never the link itself.</li>
@@ -72,12 +73,12 @@
         <p>The extension also keeps a working copy of your recent time in Chrome's storage on your device. If you had history on the device before you signed in, it keeps a copy of that too, so it can bring it back if you sign out.</p>
 
         <h2>What Wherewent never collects</h2>
-        <p>No screenshots, keystrokes, mouse movements, websites, page contents, app names or location. To stop the timer when you step away, the extension uses Chrome's built-in idle detection. It runs on your computer and only reports whether you're active, idle or locked.</p>
+        <p>No screenshots, keystrokes, mouse movements, websites, page contents, app names or location. To stop the timer when you step away, the extension uses Chrome's built-in idle detection. It runs on your computer and only reports whether you're active, idle or locked. Signed out, even the activity level above stays in your browser.</p>
 
         <h2>Who can see your data</h2>
         <ul>
-          <li><strong>The workspace owner and admins</strong> can see everything in the workspace: every member's time entries, away periods, running timer, weekly totals, name and email address.</li>
-          <li><strong>Members</strong> see their own time, the projects they're assigned to, and the names, email addresses and roles of the other people in the workspace. They don't see other people's time.</li>
+          <li><strong>The workspace owner and admins</strong> can see everything in the workspace: every member's time entries, away periods, activity level, running timer, reports, name and email address.</li>
+          <li><strong>Members</strong> see their own time and activity level, the projects they're assigned to, and the names, email addresses and roles of the other people in the workspace. They don't see other people's time.</li>
           <li><strong>Someone who isn't in your workspace</strong> sees nothing of it. An invite link only shows the workspace name, the name of the person who sent it, and the role you'd join as.</li>
           <li><strong>Us:</strong> we can technically access the database to run the service, fix problems and handle your requests, and for nothing else.</li>
         </ul>
@@ -107,7 +108,7 @@
         <ul>
           <li>your profile and Google sign-in link,</li>
           <li>your memberships,</li>
-          <li>your time entries, away periods and running timer, in every workspace,</li>
+          <li>your time entries (with their activity level), away periods and running timer, in every workspace,</li>
           <li>invite links you made,</li>
           <li>workspaces you own.</li>
         </ul>

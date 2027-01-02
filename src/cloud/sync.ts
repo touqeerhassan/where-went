@@ -42,6 +42,7 @@ export function entryRow(e: Entry, ctx: SyncContext) {
     ended_at: iso(e.end),
     source: e.source,
     ended_by: e.endedBy,
+    active_minutes: e.activeMinutes ?? null,
     deleted_at: null,
   }
 }
@@ -211,7 +212,7 @@ export async function pull(api: Api, ctx: SyncContext, since: number): Promise<S
     api.select<Row>('tasks', `select=id,project_id,name,archived&workspace_id=eq.${ctx.workspaceId}&order=created_at`),
     api.select<Row>(
       'time_entries',
-      `select=id,project_id,task_id,started_at,ended_at,source,ended_by&user_id=eq.${ctx.userId}&workspace_id=eq.${ctx.workspaceId}&deleted_at=is.null&ended_at=gte.${iso(since)}&order=started_at&limit=5000`,
+      `select=id,project_id,task_id,started_at,ended_at,source,ended_by,active_minutes&user_id=eq.${ctx.userId}&workspace_id=eq.${ctx.workspaceId}&deleted_at=is.null&ended_at=gte.${iso(since)}&order=started_at&limit=5000`,
     ),
   ])
   return {
@@ -227,6 +228,7 @@ export async function pull(api: Api, ctx: SyncContext, since: number): Promise<S
       end: ms(e.ended_at as string),
       source: e.source as Entry['source'],
       endedBy: e.ended_by as Entry['endedBy'],
+      ...(e.active_minutes == null ? {} : { activeMinutes: e.active_minutes as number }),
     })),
   }
 }

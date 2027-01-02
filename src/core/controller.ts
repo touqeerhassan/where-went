@@ -177,8 +177,10 @@ export function createController({ area, platform, now = Date.now, cloud }: Cont
     onIdleState(st: IdleState) {
       return st === 'active' ? run((s, t) => E.active(s, t)) : run((s, t) => E.idle(s, t), { checkReturn: false })
     },
-    onHeartbeat() {
-      return run((s, t) => E.heartbeat(s, t))
+    async onHeartbeat() {
+      // Any input in the last minute? Only a yes or no: Chrome reports active, idle or locked.
+      const input = await platform.queryIdle(60).then((st) => st === 'active', () => false)
+      return run((s, t) => E.heartbeat(s, t, input))
     },
     onStartup() {
       return run((s, t) => E.startup(s, t))

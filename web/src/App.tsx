@@ -13,6 +13,7 @@ import { Join } from './pages/Join'
 import { Login } from './pages/Login'
 import { MyTime } from './pages/MyTime'
 import { Projects } from './pages/Projects'
+import { Reports } from './pages/Reports'
 import { Team } from './pages/Team'
 
 export function App() {
@@ -77,8 +78,8 @@ function Shell({ session, path }: { session: Session; path: string }) {
   else if (path === '/') page = <MyTime key={ws.id} />
   else if (path === '/team') page = <Team key={ws.id} />
   else if (path === '/projects') page = <Projects key={ws.id} />
-  else if (path === '/reports') page = <Soon title="Reports" />
-  else page = <Soon title="Not found" missing />
+  else if (path === '/reports') page = <Reports key={ws.id} />
+  else page = <NotFound />
 
   return (
     <div className="grid min-h-dvh grid-cols-1 bg-bg text-ink md:grid-cols-[13.5rem_minmax(0,1fr)]">
@@ -125,14 +126,12 @@ function Shell({ session, path }: { session: Session; path: string }) {
   )
 }
 
-function Soon({ title, missing = false }: { title: string; missing?: boolean }) {
+function NotFound() {
   return (
     <>
-      <Header title={title} />
+      <Header title="Not found" />
       <div className="p-6">
-        <p className="max-w-lg rounded-lg border border-dashed border-line-strong p-6 text-sm text-ink-2">
-          {missing ? 'This page does not exist.' : `${title} arrives in the next milestone. Your tracked time is already syncing, so it will show up here as soon as this page lands.`}
-        </p>
+        <p className="max-w-lg rounded-lg border border-dashed border-line-strong p-6 text-sm text-ink-2">This page does not exist.</p>
       </div>
     </>
   )

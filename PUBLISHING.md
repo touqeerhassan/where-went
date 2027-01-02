@@ -72,7 +72,7 @@ Everything below is already made and sized in [`assets/store/`](./assets/store/R
 |---|---|
 | `storage` | Saves the user's projects, tasks, time entries and settings locally in `chrome.storage.local`. This is the extension's only data store. |
 | `unlimitedStorage` | Up to six months of time entries are kept on the device. Without it, the default storage quota could be reached and new entries would fail to save, losing tracked time. |
-| `idle` | Detects when the user stops using the computer (no input for their chosen threshold, or a locked screen), so the running timer stops and idle time is not counted. That is the extension's core feature. It reads only active, idle or locked, and nothing about what the user is doing. |
+| `idle` | Detects when the user stops using the computer (no input for their chosen threshold, or a locked screen), so the running timer stops and idle time is not counted. That is the extension's core feature. Once a minute while a timer runs it also asks whether there was input in the last minute, which gives the entry's activity level in team reports. It reads only active, idle or locked, and nothing about what the user is doing. |
 | `alarms` | A one-minute heartbeat records when the browser was last running, so time is not over-counted after sleep or after Chrome was closed. When signed in, the same heartbeat sends pending changes. A daily alarm deletes entries older than six months for people who aren't signed in. |
 | `notifications` | When the user returns from idle, a notification lets them resume their previous task or choose another. With Auto-resume on, it tells them the timer resumed and offers a Switch button. |
 | Host permissions | None requested. |
@@ -83,7 +83,7 @@ Everything below is already made and sized in [`assets/store/`](./assets/store/R
 
 - **Personally identifiable information:** name and email address, from Google sign-in.
 - **Authentication information:** the sign-in session the extension keeps after the user connects it.
-- **User activity:** time entries, away periods and the running timer. These are the timer data the user creates, plus when they went idle. No clicks, keystrokes or browsing.
+- **User activity:** time entries, away periods, the running timer, and per entry the number of tracked minutes that had any keyboard or mouse input (from `chrome.idle.queryState(60)`, a yes or no per minute). No clicks, keystroke counts, key contents or browsing.
 
 Leave health, financial, personal communications, location, web history and website content unticked. Then certify all three statements:
 
