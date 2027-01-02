@@ -95,8 +95,11 @@ export function SettingsView({ state, onExport }: { state: State; onExport: (f: 
         <div className="flex flex-col gap-4 p-4">
           <p className="flex gap-2.5 text-[13px] leading-relaxed text-ink-2">
             <HardDriveIcon size={18} className="mt-0.5 shrink-0 text-primary-ink" aria-hidden="true" />
-            Everything is stored in this browser profile. Nothing is sent anywhere and there is no account.
+            {state.account
+              ? `You're signed in as ${state.account.email}. Your entries, away time and running timer sync to ${state.account.workspaceName}, where its owner and admins can see them. Screenshots, keystrokes and websites are never recorded.`
+              : 'Everything is stored in this browser profile. Nothing is sent anywhere while you are signed out.'}
           </p>
+          {!state.account && (
           <p className="flex gap-2.5 rounded-md bg-surface-2 p-3 text-[13px] leading-relaxed text-ink-2">
             <TrashSimpleIcon size={18} className="mt-0.5 shrink-0 text-ink-3" aria-hidden="true" />
             <span>
@@ -104,6 +107,7 @@ export function SettingsView({ state, onExport }: { state: State; onExport: (f: 
               them. This cannot be turned off.
             </span>
           </p>
+          )}
           <div className="flex flex-wrap gap-2">
             <Button onClick={() => onExport('csv')}>
               <DownloadSimpleIcon size={16} aria-hidden="true" /> Export CSV

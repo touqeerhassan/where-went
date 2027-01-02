@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { Button, Wordmark } from '../../../src/extension/ui'
-import { PASSWORD_LOGIN } from '../env'
+import { PASSWORD_LOGIN, PRIVACY_URL } from '../env'
 import { supabase } from '../supabase'
 import { Card, Centered } from '../ui'
 
@@ -60,6 +60,9 @@ export function Login() {
           </form>
         )}
         {error && <p role="alert" className="mt-4 text-sm text-danger">{error}</p>}
+        <p className="mt-5 text-center text-[12px] text-ink-3">
+          <a href={PRIVACY_URL} className="underline underline-offset-2 hover:text-ink">Privacy policy</a>
+        </p>
       </Card>
     </Centered>
   )

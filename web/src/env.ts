@@ -8,3 +8,5 @@ export const EXTENSION_IDS = (env.VITE_EXTENSION_IDS ?? '').split(',').map((s) =
 /** Email + password sign-in for test accounts. Off in production. */
 export const PASSWORD_LOGIN = env.VITE_ENABLE_PASSWORD_LOGIN === 'true'
 export const configured = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY)
+/** The public website, where the privacy policy lives. */
+export const PRIVACY_URL = `${(env.VITE_SITE_URL || 'https://wherewent.site').replace(/\/$/, '')}/privacy.html`

@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Wherewent: a local-only Chrome time tracker that stops when you go idle</title>
+    <title>Wherewent: a Chrome time tracker that stops when you go idle</title>
     <meta
       name="description"
-      content="Wherewent is a Chrome time tracker for people juggling several projects. It stops itself when you go idle, then asks or resumes when you return. No account, no analytics, data stays in your browser."
+      content="Wherewent is a Chrome time tracker for people juggling several projects. It stops itself when you go idle, then asks or resumes when you return. Works without an account, with data kept in your browser. Teams can sign in to sync."
     />
     <link rel="canonical" href="%VITE_SITE_URL%/" />
     <meta name="color-scheme" content="light dark" />
@@ -19,7 +19,7 @@
     <meta property="og:title" content="Wherewent: know where the time went" />
     <meta
       property="og:description"
-      content="A Chrome time tracker that stops itself when you go idle and asks or resumes when you return. Local only: no account, no analytics, no network calls."
+      content="A Chrome time tracker that stops itself when you go idle and asks or resumes when you return. No account needed. Teams can sign in with Google to sync."
     />
     <meta property="og:url" content="%VITE_SITE_URL%/" />
     <meta property="og:image" content="%VITE_SITE_URL%/og.png" />
@@ -60,7 +60,7 @@
       <!-- Hero -->
       <section class="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-12 px-5 pt-14 pb-20 md:pt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,560px)]" aria-labelledby="hero-h">
         <div>
-          <p class="text-2xs font-semibold tracking-[0.12em] text-primary-ink uppercase">Time tracker for Chrome · local only</p>
+          <p class="text-2xs font-semibold tracking-[0.12em] text-primary-ink uppercase">Time tracker for Chrome</p>
           <h1 id="hero-h" class="mt-4 font-display text-5xl leading-[1.02] font-semibold tracking-[-0.02em] text-balance sm:text-6xl lg:text-7xl">Know where the time went.</h1>
           <p class="mt-6 max-w-[34rem] text-lg leading-relaxed text-ink-2">
             A timer in your toolbar for people running four to eight projects at once. Switch in one tap. When you step away it stops itself, and when you come back it asks what you are doing, or picks up where you left off.
@@ -75,9 +75,9 @@
             <a href="#" data-placeholder="zip" class="text-[15px] font-medium text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink">Install from zip</a>
           </div>
           <ul class="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink-2" aria-label="At a glance">
-            <li class="flex items-center gap-2"><span class="size-1.5 rounded-full bg-primary" aria-hidden="true"></span>No account</li>
+            <li class="flex items-center gap-2"><span class="size-1.5 rounded-full bg-primary" aria-hidden="true"></span>No account needed</li>
             <li class="flex items-center gap-2"><span class="size-1.5 rounded-full bg-primary" aria-hidden="true"></span>No analytics</li>
-            <li class="flex items-center gap-2"><span class="size-1.5 rounded-full bg-primary" aria-hidden="true"></span>Data stays in your browser</li>
+            <li class="flex items-center gap-2"><span class="size-1.5 rounded-full bg-primary" aria-hidden="true"></span>No screenshots or keystrokes</li>
           </ul>
         </div>
         <figure class="mx-auto w-full max-w-[560px]">
@@ -154,16 +154,16 @@
       <section id="privacy" class="mx-auto max-w-6xl scroll-mt-6 px-5 py-20" aria-labelledby="privacy-h">
         <div class="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <div>
-            <h2 id="privacy-h" class="font-display text-4xl leading-tight font-semibold tracking-[-0.01em] text-balance">Nothing leaves your browser.</h2>
-            <p class="mt-4 leading-relaxed text-ink-2">Your hours say a lot about your clients and your week. Wherewent keeps them on your machine and nowhere else.</p>
+            <h2 id="privacy-h" class="font-display text-4xl leading-tight font-semibold tracking-[-0.01em] text-balance">Your hours, your call.</h2>
+            <p class="mt-4 leading-relaxed text-ink-2">Your hours say a lot about your clients and your week. On your own, Wherewent keeps them on your machine. If your team uses it, you sign in and your time syncs to the team's workspace, where its owner and admins can see it.</p>
             <p class="mt-4"><a href="./privacy.html" class="font-medium text-primary-ink underline underline-offset-4">Read the privacy policy</a></p>
           </div>
           <ul class="grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2">
-            <li class="bg-surface p-5"><h3 class="font-semibold">Stored in your browser</h3><p class="mt-1 text-sm leading-relaxed text-ink-2">Projects, tasks and entries live in Chrome's local extension storage on this device.</p></li>
-            <li class="bg-surface p-5"><h3 class="font-semibold">No account</h3><p class="mt-1 text-sm leading-relaxed text-ink-2">Nothing to sign up for, no email, no password.</p></li>
+            <li class="bg-surface p-5"><h3 class="font-semibold">Local by default</h3><p class="mt-1 text-sm leading-relaxed text-ink-2">Without an account, projects, tasks and entries stay in Chrome's local extension storage on this device.</p></li>
+            <li class="bg-surface p-5"><h3 class="font-semibold">Sign in only for a team</h3><p class="mt-1 text-sm leading-relaxed text-ink-2">Teams sign in with Google. Then entries, away time and the running timer sync to the team's workspace.</p></li>
             <li class="bg-surface p-5"><h3 class="font-semibold">No analytics</h3><p class="mt-1 text-sm leading-relaxed text-ink-2">No usage tracking, telemetry or crash reporting. This website has none either.</p></li>
-            <li class="bg-surface p-5"><h3 class="font-semibold">No network calls</h3><p class="mt-1 text-sm leading-relaxed text-ink-2">The extension does not send or fetch anything over the internet.</p></li>
-            <li class="bg-surface p-5 sm:col-span-2"><h3 class="font-semibold">Deleted after 6 months</h3><p class="mt-1 text-sm leading-relaxed text-ink-2">Entries older than 6 months are removed automatically. Export to CSV or JSON any time if you want to keep a longer record.</p></li>
+            <li class="bg-surface p-5"><h3 class="font-semibold">No surveillance</h3><p class="mt-1 text-sm leading-relaxed text-ink-2">Never screenshots, keystrokes, websites or app names, signed in or not. Idle detection only knows active, idle or locked.</p></li>
+            <li class="bg-surface p-5 sm:col-span-2"><h3 class="font-semibold">You can leave with your data</h3><p class="mt-1 text-sm leading-relaxed text-ink-2">Export to CSV or JSON any time. Without an account, entries older than 6 months are removed from your device automatically. With one, you can ask for your account to be deleted.</p></li>
           </ul>
         </div>
       </section>
@@ -183,15 +183,15 @@
             </details>
             <details class="group py-1">
               <summary class="flex min-h-14 list-none items-center justify-between gap-4 py-3 text-lg font-semibold [&::-webkit-details-marker]:hidden">How do I export my data?<span class="text-ink-3 transition-transform duration-150 group-open:rotate-45" aria-hidden="true">+</span></summary>
-              <p class="pb-5 leading-relaxed text-ink-2">Open the dashboard and choose Export CSV or Export JSON. The file is created in your browser and saved to your downloads. Nothing is uploaded.</p>
+              <p class="pb-5 leading-relaxed text-ink-2">Open the dashboard and choose Export CSV or Export JSON. The file is created in your browser and saved to your downloads.</p>
             </details>
             <details class="group py-1">
               <summary class="flex min-h-14 list-none items-center justify-between gap-4 py-3 text-lg font-semibold [&::-webkit-details-marker]:hidden">What happens after 6 months?<span class="text-ink-3 transition-transform duration-150 group-open:rotate-45" aria-hidden="true">+</span></summary>
-              <p class="pb-5 leading-relaxed text-ink-2">Entries older than 6 months are deleted automatically from your device. Your projects and settings stay. If you need a longer history, export before then.</p>
+              <p class="pb-5 leading-relaxed text-ink-2">Without an account, entries older than 6 months are deleted automatically from your device. Your projects and settings stay. If you need a longer history, export before then. If you're signed in to a team, the team's workspace keeps its history.</p>
             </details>
             <details class="group py-1">
               <summary class="flex min-h-14 list-none items-center justify-between gap-4 py-3 text-lg font-semibold [&::-webkit-details-marker]:hidden">Can my team use it?<span class="text-ink-3 transition-transform duration-150 group-open:rotate-45" aria-hidden="true">+</span></summary>
-              <p class="pb-5 leading-relaxed text-ink-2">Each person can install it for themselves, but there is no shared workspace, sync or team reporting, because there are no accounts or servers. People can export CSV files and combine them.</p>
+              <p class="pb-5 leading-relaxed text-ink-2">Yes, in beta. The owner invites people by link, and each person signs in with Google from the extension. Members only see the projects they're assigned to. The owner and admins see everyone's time on the web app. See the privacy policy for exactly what syncs.</p>
             </details>
           </div>
         </div>
