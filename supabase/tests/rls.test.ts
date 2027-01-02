@@ -312,3 +312,77 @@ describe('extension sign-in codes', () => {
     await denied(db.as('service', 'select consume_extension_code($1)', [late]))
   })
 })
+
+describe('account deletion', () => {
+  const left = async (uid: string) => {
+    const tables = ['profiles', 'memberships', 'project_members', 'time_entries', 'away_periods', 'active_timers', 'extension_login_codes']
+    const out: Record<string, number> = {}
+    for (const t of tables) {
+      const col = t === 'profiles' ? 'id' : 'user_id'
+      out[t] = Number((await db.sql<{ n: string }>(`select count(*) as n from ${t} where ${col} = $1`, [uid]))[0].n)
+    }
+    out.users = Number((await db.sql<{ n: string }>('select count(*) as n from auth.users where id = $1', [uid]))[0].n)
+    out.workspaces = Number((await db.sql<{ n: string }>('select count(*) as n from workspaces where owner_id = $1', [uid]))[0].n)
+    return Object.values(out).reduce((a, b) => a + b, 0)
+  }
+
+  it('deletes a member everywhere and leaves the team intact', async () => {
+    await insertEntry(member, entry({ workspace_id: ws, user_id: member, project_id: pAssigned }))
+    await insertEntry(owner, entry({ workspace_id: ws, user_id: owner, project_id: pAssigned }))
+    const [{ id: task }] = await db.as<{ id: string }>(member, `insert into tasks (project_id, workspace_id, name, created_by) values ($1, $2, 'Booking', $3) returning id`, [pAssigned, ws, member])
+    await db.as(member, `insert into active_timers (user_id, workspace_id, project_id, started_at) values ($1, $2, $3, now())`, [member, ws, pAssigned])
+    await db.as(member, 'select create_extension_code()')
+
+    const [{ r }] = await db.sql<{ r: { workspaces_deleted: number; own_time_entries_deleted: number } }>(`select delete_account_by_email('MEMBER@example.com') as r`)
+    expect(r.workspaces_deleted).toBe(1) // their own personal workspace
+    expect(r.own_time_entries_deleted).toBe(1)
+    expect(await left(member)).toBe(0)
+    // The team keeps its workspace, the owner's time and the task, minus its creator.
+    expect(await db.sql('select 1 from workspaces where id = $1', [ws])).toHaveLength(1)
+    expect(await db.sql('select 1 from time_entries where user_id = $1', [owner])).toHaveLength(1)
+    expect(await db.sql('select created_by from tasks where id = $1', [task])).toEqual([{ created_by: null }])
+  })
+
+  it('an admin\u2019s invite links are removed with them', async () => {
+    await db.as(admin, `select create_invite($1) as t`, [ws])
+    await db.sql(`select delete_account($1)`, [admin])
+    expect(await left(admin)).toBe(0)
+    expect(await db.sql('select 1 from invites where created_by = $1', [admin])).toHaveLength(0)
+    expect(await db.sql('select 1 from invites where workspace_id = $1', [ws])).toHaveLength(2) // the owner's
+  })
+
+  it('refuses to delete an owner with teammates unless told to, then removes the team workspace', async () => {
+    await insertEntry(member, entry({ workspace_id: ws, user_id: member, project_id: pAssigned }))
+    await expect(db.sql(`select delete_account($1)`, [owner])).rejects.toThrow(/other member/)
+    expect(await left(owner)).toBeGreaterThan(0) // nothing happened
+
+    await db.sql(`select delete_account($1, delete_team_workspaces => true)`, [owner])
+    expect(await left(owner)).toBe(0)
+    expect(await db.sql('select 1 from workspaces where id = $1', [ws])).toHaveLength(0)
+    expect(await db.sql('select 1 from time_entries where workspace_id = $1', [ws])).toHaveLength(0)
+    // Teammates keep their accounts and their own workspaces.
+    expect(await db.sql('select 1 from workspaces where owner_id = $1', [member])).toHaveLength(1)
+    expect(await db.sql('select 1 from profiles where id = $1', [admin])).toHaveLength(1)
+  })
+
+  it('an owner whose workspace has only removed members is deleted without the flag', async () => {
+    await db.as(owner, 'select remove_member($1, $2)', [ws, member])
+    await db.as(owner, 'select remove_member($1, $2)', [ws, admin])
+    await db.sql(`select delete_account($1)`, [owner])
+    expect(await left(owner)).toBe(0)
+  })
+
+  it('a solo account goes completely, and an unknown one is an error', async () => {
+    await db.sql(`select delete_account($1)`, [outsider])
+    expect(await left(outsider)).toBe(0)
+    await expect(db.sql(`select delete_account_by_email('nobody@example.com')`)).rejects.toThrow(/No account/)
+  })
+
+  it('only the service role can call it', async () => {
+    await denied(db.as(member, 'select delete_account($1)', [member]))
+    await denied(db.as(null, 'select delete_account_by_email($1)', ['member@example.com']))
+    await denied(db.as(owner, 'select delete_account_by_email($1, true)', ['member@example.com']))
+    await db.as('service', 'select delete_account($1)', [outsider])
+    expect(await left(outsider)).toBe(0)
+  })
+})
